@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>16과 문법 2 | V-(으)ㄹ 생각도 못 하다</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --bg: #fff7ed;
+            --surface: rgba(255, 255, 255, 0.94);
+            --line: #fed7aa;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --accent: #ea580c;
+            --accent-soft: #ffedd5;
+            --ok: #059669;
+            --bad: #e11d48;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--ink);
+            font-family: "Noto Sans KR", sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(251, 146, 60, 0.22), transparent 26%),
+                linear-gradient(180deg, var(--bg) 0%, #f8fafc 70%, #ffffff 100%);
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 46px;
+            padding: 0 14px;
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(10px);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .topbar a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .topbar strong {
+            min-width: 0;
+            overflow: hidden;
+            color: #334155;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .shell {
+            width: min(930px, calc(100% - 24px));
+            margin: 0 auto;
+            padding: 14px 0 34px;
+        }
+
+        .hero,
+        .card,
+        .quiz-card {
+            border: 1px solid rgba(251, 146, 60, 0.28);
+            border-radius: 24px;
+            background: var(--surface);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+        }
+
+        .hero {
+            padding: 22px;
+        }
+
+        .eyebrow {
+            margin: 0 0 7px;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(28px, 6vw, 42px);
+            line-height: 1.12;
+            letter-spacing: 0;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 20px;
+            line-height: 1.25;
+        }
+
+        h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        p {
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        code {
+            border-radius: 8px;
+            padding: 1px 6px;
+            background: #fff7ed;
+            color: #9a3412;
+            font-family: inherit;
+            font-weight: 900;
+        }
+
+        .lead {
+            max-width: 720px;
+            margin: 10px 0 0;
+            color: #475569;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.75;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid #fdba74;
+            border-radius: 999px;
+            padding: 8px 11px;
+            background: #fff7ed;
+            color: #9a3412;
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .translation-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid #fdba74;
+            border-radius: 999px;
+            padding: 8px 11px;
+            background: #ffffff;
+            color: #9a3412;
+            cursor: pointer;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .translation-toggle[aria-pressed="true"] {
+            background: var(--accent-soft);
+            box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.16);
+        }
+
+        .vi-panel {
+            margin-top: 14px;
+            border: 1px solid #fdba74;
+            border-radius: 18px;
+            padding: 13px;
+            background: #fff7ed;
+            color: #7c2d12;
+        }
+
+        .vi-panel[hidden] {
+            display: none;
+        }
+
+        .vi-panel p,
+        .vi-panel li {
+            color: #7c2d12;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.7;
+        }
+
+        .vi-panel p {
+            margin: 0;
+        }
+
+        .vi-panel ul {
+            margin: 8px 0 0;
+            padding-left: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .card {
+            padding: 16px;
+        }
+
+        .card p {
+            margin: 0;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.65;
+        }
+
+        .sentence {
+            margin-top: 12px;
+            border: 1px solid #fed7aa;
+            border-radius: 18px;
+            padding: 13px;
+            background: #fff7ed;
+            color: #7c2d12;
+            font-size: 15px;
+            font-weight: 900;
+            line-height: 1.55;
+        }
+
+        .section {
+            margin-top: 14px;
+        }
+
+        .examples {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .example {
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 14px;
+            background: #ffffff;
+        }
+
+        .example strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #0f172a;
+            font-size: 14px;
+        }
+
+        .example span {
+            color: #475569;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.55;
+        }
+
+        .quiz-card {
+            margin-top: 14px;
+            padding: 18px;
+        }
+
+        .quiz-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .quiz-count {
+            flex: 0 0 auto;
+            border-radius: 999px;
+            padding: 6px 10px;
+            background: var(--accent-soft);
+            color: #9a3412;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        #prompt {
+            min-height: 54px;
+            margin: 0;
+            font-size: 18px;
+            font-weight: 900;
+            line-height: 1.55;
+        }
+
+        .choices {
+            display: grid;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .choice {
+            width: 100%;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 12px;
+            background: #ffffff;
+            color: #334155;
+            cursor: pointer;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.5;
+            text-align: left;
+            transition: transform 0.16s, border-color 0.16s, background 0.16s;
+        }
+
+        .choice:hover {
+            transform: translateY(-1px);
+            border-color: #fb923c;
+            background: #fff7ed;
+        }
+
+        .choice.correct {
+            border-color: #86efac;
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        .choice.wrong {
+            border-color: #fda4af;
+            background: #fff1f2;
+            color: #be123c;
+        }
+
+        .feedback {
+            display: none;
+            margin-top: 12px;
+            border-radius: 16px;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.55;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.ok {
+            border: 1px solid #86efac;
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        .feedback.bad {
+            border: 1px solid #fda4af;
+            background: #fff1f2;
+            color: #be123c;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 42px;
+            border: 1px solid #fdba74;
+            border-radius: 999px;
+            padding: 0 15px;
+            background: #ffffff;
+            color: #9a3412;
+            cursor: pointer;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 900;
+            text-decoration: none;
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn:disabled {
+            cursor: default;
+            opacity: 0.45;
+        }
+
+        .footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 720px) {
+            .shell {
+                width: min(100% - 16px, 930px);
+                padding-top: 8px;
+            }
+
+            .hero,
+            .card,
+            .quiz-card {
+                border-radius: 18px;
+                padding: 14px;
+            }
+
+            .grid,
+            .examples {
+                grid-template-columns: 1fr;
+            }
+
+            .lead,
+            .card p,
+            .example span,
+            .choice,
+            .sentence {
+                font-size: 13px;
+            }
+
+            #prompt {
+                min-height: auto;
+                font-size: 16px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../shared/project-topbar-compact.css" />
+
+<style id="sample-link-safety-style">
+  a[] {
+    opacity: 0.45 !important;
+    cursor: not-allowed !important;
+    text-decoration: line-through !important;
+  }
+</style>
+
+</head>
+<body>
+<nav class="topbar">
+        <a href="../index.html"><i class="fa-solid fa-house"></i> 메인</a>
+        <span>|</span>
+        <a href="index.html">16과 목록</a>
+        <span>|</span>
+        <strong>문법 2 | V-(으)ㄹ 생각도 못 하다</strong>
+    </nav>
+
+    <main class="shell">
+        <section class="hero">
+            <p class="eyebrow">Grammar 2</p>
+            <h1>V-(으)ㄹ 생각도 못 하다</h1>
+            <p class="lead">시간, 돈, 체력, 상황 때문에 어떤 일을 할 엄두조차 못 낼 때 쓰는 표현입니다. 단순히 “안 해요”보다 훨씬 강하게, 현실적으로 여유가 없다는 느낌을 줍니다.</p>
+            <div class="chips">
+                <span class="chip"><i class="fa-solid fa-ban"></i> 갈 생각도 못 해요</span>
+                <span class="chip"><i class="fa-solid fa-wallet"></i> 배울 생각도 못 해요</span>
+                <span class="chip"><i class="fa-solid fa-battery-quarter"></i> 할 생각도 못 했어요</span>
+                <button class="translation-toggle" type="button" data-vi-toggle aria-pressed="false">
+                    <i class="fa-solid fa-language"></i> Tiếng Việt
+                </button>
+            </div>
+            <div class="vi-panel" data-vi-panel hidden>
+                <p><strong>Giải thích ngắn:</strong> Dùng <code>V-(으)ㄹ 생각도 못 하다</code> khi có lý do thực tế như thời gian, tiền, sức khỏe hoặc tình huống, nên không thể bắt đầu làm việc đó.</p>
+                <ul>
+                    <li>Không chỉ là “không làm”. Nghĩa mạnh hơn: không có điều kiện để nghĩ đến việc đó.</li>
+                    <li>Giữ mẫu tiếng Hàn khi luyện nói. Không dịch <code>V-(으)ㄹ 생각도 못 하다</code> thành câu tiếng Việt.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section grid">
+            <article class="card">
+                <p class="eyebrow">Meaning</p>
+                <h2>엄두가 안 나요</h2>
+                <p>하고 싶은 마음이 있어도 현실적인 이유 때문에 시작조차 못 하는 상황에 어울립니다.</p>
+                <div class="sentence">요즘 너무 바빠서 캠핑 갈 생각도 못 해요.</div>
+                <div class="vi-panel" data-vi-panel hidden>
+                    <p>Có thể muốn làm, nhưng vì hoàn cảnh nên chưa thể bắt đầu. Ví dụ tiếng Hàn ở trên giữ nguyên để luyện mẫu.</p>
+                </div>
+            </article>
+            <article class="card">
+                <p class="eyebrow">Form</p>
+                <h2>V + (으)ㄹ 생각도 못 하다</h2>
+                <p>받침이 없으면 <code>갈</code>, 받침이 있으면 <code>먹을</code>처럼 만들어 뒤에 붙입니다.</p>
+                <div class="sentence">가다 → 갈 생각도 못 해요<br />먹다 → 먹을 생각도 못 해요</div>
+                <div class="vi-panel" data-vi-panel hidden>
+                    <p>Cách nối: đổi động từ sang dạng <code>-(으)ㄹ</code>, rồi thêm phần còn lại của mẫu. Ví dụ: <code>가다 → 갈</code>, <code>먹다 → 먹을</code>.</p>
+                </div>
+            </article>
+            <article class="card">
+                <p class="eyebrow">Tone</p>
+                <h2>강한 불가능</h2>
+                <p>“안 해요”가 선택에 가깝다면, 이 표현은 여유가 전혀 없어서 못 한다는 쪽에 가깝습니다.</p>
+                <div class="sentence">피곤해서 운동할 생각도 못 했어요.</div>
+                <div class="vi-panel" data-vi-panel hidden>
+                    <p>Sắc thái rất mạnh. Người nói không chỉ từ chối, mà thật sự không có thời gian, sức lực hoặc điều kiện.</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="section card">
+            <p class="eyebrow">Examples</p>
+            <h2>이유를 앞에 두면 자연스러워요</h2>
+            <div class="vi-panel" data-vi-panel hidden>
+                <p>Câu thường bắt đầu bằng lý do. Sau đó dùng động từ ở dạng <code>-(으)ㄹ</code> và mẫu tiếng Hàn. Đừng dịch các câu mẫu; hãy đọc như câu tiếng Hàn.</p>
+            </div>
+            <div class="examples">
+                <div class="example">
+                    <strong>시간</strong>
+                    <span>시험이 가까워서 여행 갈 생각도 못 해요.</span>
+                </div>
+                <div class="example">
+                    <strong>비용</strong>
+                    <span>학비가 비싸서 악기를 배울 생각도 못 해요.</span>
+                </div>
+                <div class="example">
+                    <strong>공간</strong>
+                    <span>방이 너무 작아서 큰 책상을 놓을 생각도 못 해요.</span>
+                </div>
+                <div class="example">
+                    <strong>상황</strong>
+                    <span>비가 너무 많이 와서 등산할 생각도 못 했어요.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="quiz-card" aria-labelledby="quizTitle">
+            <div class="quiz-head">
+                <div>
+                    <p class="eyebrow">Quick Check</p>
+                    <h2 id="quizTitle">문장 감각 확인</h2>
+                </div>
+                <span id="count" class="quiz-count">1 / 4</span>
+            </div>
+            <p id="prompt"></p>
+            <div id="choices" class="choices"></div>
+            <div id="feedback" class="feedback"></div>
+            <div class="actions">
+                <button id="nextBtn" class="btn primary" type="button" disabled>다음</button>
+                <button id="resetBtn" class="btn" type="button">처음부터</button>
+            </div>
+        </section>
+
+        <section class="section card">
+            <p class="eyebrow">Compare</p>
+            <h2>문법 3과 말맛이 달라요</h2>
+            <p><code>가 볼 만해요</code>는 추천이고, <code>갈 생각도 못 해요</code>는 여유가 전혀 없다는 뜻입니다.</p>
+            <div class="vi-panel" data-vi-panel hidden>
+                <p><code>가 볼 만해요</code> dùng khi giới thiệu hoặc gợi ý. <code>갈 생각도 못 해요</code> dùng khi người nói không có điều kiện để đi. Hai mẫu có cảm giác rất khác nhau.</p>
+            </div>
+            <div class="sentence">이번 주말에는 가 볼 만해요. / 이번 주말에는 갈 생각도 못 해요.</div>
+            <div class="actions">
+                <a class="btn primary" href="grammar2-umdu-gauge.html"><i class="fa-solid fa-gauge-high"></i> 엄두 게이지</a>
+                <a class="btn primary" href="grammar2-card-builder-pro.html"><i class="fa-solid fa-layer-group"></i> 카드 문장 빌더 PRO</a>
+                <a class="btn primary" href="grammar2-speaking-pro.html"><i class="fa-solid fa-microphone-lines"></i> 문법 2 말하기 PRO</a>
+                <a class="btn" href="#">문법 3 보기</a>
+            </div>
+        </section>
+
+        <nav class="footer" aria-label="문법 이동">
+            <a class="btn" href="#"><i class="fa-solid fa-arrow-left"></i> 문법 1</a>
+            <a class="btn primary" href="#">문법 3 <i class="fa-solid fa-arrow-right"></i></a>
+        </nav>
+    </main>
+
+    <script>
+        const quiz = [
+            {
+                prompt: '일이 너무 많아서 캠핑은 엄두도 못 내는 상황입니다.',
+                choices: ['요즘 일이 많아서 캠핑 갈 생각도 못 해요.', '요즘 일이 많아서 캠핑이 바빠요.', '요즘 일이 많아서 캠핑을 해요.'],
+                answer: 0,
+                feedback: '시간이 없어서 엄두를 못 내므로 “갈 생각도 못 해요”가 자연스럽습니다.'
+            },
+            {
+                prompt: '학비가 비싸서 악기를 배우기 어렵다고 말하고 싶어요.',
+                choices: ['학비가 비싸서 악기를 배울 생각도 못 해요.', '학비가 비싸서 악기를 배워요.', '학비가 비싸서 악기를 생각해요.'],
+                answer: 0,
+                feedback: '비용 부담 때문에 시작조차 못 하므로 “배울 생각도 못 해요”가 맞습니다.'
+            },
+            {
+                prompt: '너무 피곤해서 운동은 시작할 여유가 없었어요.',
+                choices: ['너무 피곤해서 운동할 생각도 못 했어요.', '너무 피곤해서 운동을 했어요.', '너무 피곤해서 운동이 많았어요.'],
+                answer: 0,
+                feedback: '체력이나 상황 때문에 못 했다는 강한 느낌을 줍니다.'
+            },
+            {
+                prompt: '비가 많이 와서 등산을 할 수 없었어요. 강하게 말해 보세요.',
+                choices: ['비가 너무 많이 와서 등산할 생각도 못 했어요.', '비가 너무 많이 와서 등산을 했어요.', '비가 너무 많이 와서 등산이 많았어요.'],
+                answer: 0,
+                feedback: '상황 때문에 엄두도 못 냈다는 뜻이므로 “등산할 생각도 못 했어요”가 자연스럽습니다.'
+            }
+        ];
+
+        const promptEl = document.getElementById('prompt');
+        const choicesEl = document.getElementById('choices');
+        const feedbackEl = document.getElementById('feedback');
+        const countEl = document.getElementById('count');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const translationToggle = document.querySelector('[data-vi-toggle]');
+        const translationPanels = Array.from(document.querySelectorAll('[data-vi-panel]'));
+
+        const state = { index: 0, score: 0, answered: false };
+
+        function setTranslationVisible(isVisible) {
+            translationToggle.setAttribute('aria-pressed', String(isVisible));
+            translationPanels.forEach(function (panel) {
+                panel.hidden = !isVisible;
+            });
+        }
+
+        function render() {
+            const item = quiz[state.index];
+            state.answered = false;
+            promptEl.textContent = item.prompt;
+            countEl.textContent = (state.index + 1) + ' / ' + quiz.length;
+            feedbackEl.className = 'feedback';
+            feedbackEl.textContent = '';
+            nextBtn.disabled = true;
+            nextBtn.textContent = state.index === quiz.length - 1 ? '결과' : '다음';
+            choicesEl.innerHTML = '';
+            item.choices.forEach(function (choice, idx) {
+                const btn = document.createElement('button');
+                btn.className = 'choice';
+                btn.type = 'button';
+                btn.textContent = choice;
+                btn.addEventListener('click', function () {
+                    if (state.answered) return;
+                    state.answered = true;
+                    Array.from(choicesEl.children).forEach(function (child, childIdx) {
+                        child.disabled = true;
+                        if (childIdx === item.answer) child.classList.add('correct');
+                        if (childIdx === idx && idx !== item.answer) child.classList.add('wrong');
+                    });
+                    if (idx === item.answer) state.score += 1;
+                    feedbackEl.className = 'feedback show ' + (idx === item.answer ? 'ok' : 'bad');
+                    feedbackEl.textContent = (idx === item.answer ? '정답! ' : '다시 확인! ') + item.feedback;
+                    nextBtn.disabled = false;
+                });
+                choicesEl.appendChild(btn);
+            });
+        }
+
+        function summary() {
+            promptEl.textContent = '완료: ' + state.score + ' / ' + quiz.length;
+            choicesEl.innerHTML = '<div class="sentence">이 표현은 “하고 싶어도 현실적으로 시작조차 못 한다”는 느낌을 잡으면 됩니다.</div>';
+            feedbackEl.className = 'feedback';
+            feedbackEl.textContent = '';
+            countEl.textContent = '완료';
+            nextBtn.disabled = true;
+        }
+
+        nextBtn.addEventListener('click', function () {
+            if (state.index === quiz.length - 1) {
+                summary();
+                return;
+            }
+            state.index += 1;
+            render();
+        });
+
+        resetBtn.addEventListener('click', function () {
+            state.index = 0;
+            state.score = 0;
+            render();
+        });
+
+        translationToggle.addEventListener('click', function () {
+            setTranslationVisible(translationToggle.getAttribute('aria-pressed') !== 'true');
+        });
+
+        render();
+    </script>
+    <script src="../shared/site-copyright.js"></script>
+</body>
+</html>

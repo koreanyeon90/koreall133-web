@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>16과 챕터 허브</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-start: #fffaf0;
+            --bg-end: #eff6ff;
+            --ink: #1f2937;
+            --muted: #64748b;
+            --line: rgba(148, 163, 184, 0.28);
+            --panel: rgba(255, 255, 255, 0.9);
+            --shadow: 0 14px 30px rgba(15, 23, 42, 0.07);
+            --vocab: #fb923c;
+            --grammar: #4f46e5;
+            --listening: #0f766e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Noto Sans KR", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 8% 12%, rgba(251, 191, 36, 0.16), transparent 26%),
+                radial-gradient(circle at 88% 16%, rgba(59, 130, 246, 0.16), transparent 28%),
+                linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 999px;
+            filter: blur(22px);
+            opacity: 0.56;
+            pointer-events: none;
+        }
+
+        body::before {
+            inset: 88px auto auto -34px;
+            width: 170px;
+            height: 170px;
+            background: rgba(249, 115, 22, 0.22);
+        }
+
+        body::after {
+            inset: auto -34px 54px auto;
+            width: 210px;
+            height: 210px;
+            background: rgba(56, 189, 248, 0.18);
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 10px 18px;
+            backdrop-filter: blur(14px);
+            background: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+        }
+
+        .topbar a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #ea580c;
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        .topbar span {
+            color: #475569;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .shell {
+            width: min(1200px, calc(100% - 32px));
+            margin: 14px auto 34px;
+        }
+
+        .hero {
+            position: relative;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: center;
+            gap: 14px 18px;
+            overflow: hidden;
+            padding: 18px 22px;
+            border-radius: 24px;
+            background:
+                linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 237, 213, 0.92) 38%, rgba(219, 234, 254, 0.92) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: var(--shadow);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: auto -38px -78px auto;
+            width: 250px;
+            height: 250px;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, rgba(59, 130, 246, 0) 70%);
+        }
+
+        .hero__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            width: max-content;
+            padding: 8px 13px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(254, 215, 170, 0.84), rgba(219, 234, 254, 0.86));
+            color: #9a3412;
+            font-weight: 800;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(1.8rem, 3.1vw, 2.9rem);
+            line-height: 1.1;
+        }
+
+        .hero__chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            grid-column: 1 / -1;
+            margin-top: 0;
+        }
+
+        .hero__chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            color: #334155;
+            font-weight: 700;
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.4);
+        }
+
+        .section {
+            margin-top: 18px;
+            padding: 18px;
+            border-radius: 24px;
+            background: var(--panel);
+            border: 1px solid rgba(255, 255, 255, 0.74);
+            box-shadow: var(--shadow);
+        }
+
+        .section__head {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .section__eyebrow {
+            margin: 0 0 8px;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 900;
+            color: #0f766e;
+        }
+
+        .section h2 {
+            margin: 0;
+            font-size: clamp(1.4rem, 2vw, 1.95rem);
+        }
+
+        .path-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(236px, 1fr));
+            gap: 14px;
+        }
+
+        .path-card {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: center;
+            column-gap: 12px;
+            row-gap: 10px;
+            padding: 16px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.045);
+        }
+
+        .path-card[data-tone="vocab"] {
+            background: linear-gradient(180deg, rgba(255, 247, 237, 0.95) 0%, rgba(255, 255, 255, 0.88) 100%);
+        }
+
+        .path-card[data-tone="grammar"] {
+            background: linear-gradient(180deg, rgba(238, 242, 255, 0.96) 0%, rgba(255, 255, 255, 0.88) 100%);
+        }
+
+        .path-card[data-tone="listening"] {
+            background: linear-gradient(180deg, rgba(240, 253, 250, 0.96) 0%, rgba(255, 255, 255, 0.88) 100%);
+        }
+
+        .path-card[data-tone="reading"] {
+            background: linear-gradient(180deg, rgba(239, 246, 255, 0.96) 0%, rgba(255, 255, 255, 0.88) 100%);
+        }
+
+        .path-card__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: max-content;
+            padding: 7px 11px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.82rem;
+        }
+
+        .path-card[data-tone="vocab"] .path-card__badge {
+            color: #9a3412;
+            background: rgba(254, 215, 170, 0.9);
+        }
+
+        .path-card[data-tone="grammar"] .path-card__badge {
+            color: #3730a3;
+            background: rgba(199, 210, 254, 0.9);
+        }
+
+        .path-card[data-tone="listening"] .path-card__badge {
+            color: #0f766e;
+            background: rgba(153, 246, 228, 0.86);
+        }
+
+        .path-card[data-tone="reading"] .path-card__badge {
+            color: #1d4ed8;
+            background: rgba(191, 219, 254, 0.9);
+        }
+
+        .path-card h3 {
+            margin: 0;
+            min-width: 0;
+            font-size: 1.08rem;
+            line-height: 1.35;
+        }
+
+        .lesson-list {
+            display: grid;
+            grid-column: 1 / -1;
+            gap: 8px;
+            margin-top: 0;
+        }
+
+        .lesson-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            text-decoration: none;
+            color: inherit;
+            background: rgba(255, 255, 255, 0.84);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            box-shadow: 0 12px 22px rgba(15, 23, 42, 0.04);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        .lesson-link:hover {
+            transform: translateY(-2px);
+            border-color: rgba(59, 130, 246, 0.28);
+            box-shadow: 0 18px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .lesson-link--main {
+            border-width: 2px;
+        }
+
+        .lesson-link--main .lesson-kind {
+            background: rgba(59, 130, 246, 0.12);
+            color: #1d4ed8;
+        }
+
+        .lesson-link--coming {
+            cursor: default;
+            opacity: 0.76;
+            border-style: dashed;
+        }
+
+        .lesson-link--coming:hover {
+            transform: none;
+            border-color: rgba(148, 163, 184, 0.18);
+            box-shadow: 0 12px 22px rgba(15, 23, 42, 0.04);
+        }
+
+        .lesson-link--coming .lesson-kind {
+            background: rgba(148, 163, 184, 0.16);
+            color: #475569;
+        }
+
+        .path-card--grammar4 .lesson-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .path-card--grammar4 .lesson-link--main {
+            grid-column: 1 / -1;
+        }
+
+        .path-card--grammar4 .lesson-link:not(.lesson-link--main) {
+            min-height: 48px;
+            gap: 5px;
+            padding: 7px 8px;
+            border-radius: 10px;
+            box-shadow: none;
+        }
+
+        .path-card--grammar4 .lesson-link:not(.lesson-link--main) > div {
+            display: grid;
+            gap: 3px;
+        }
+
+        .path-card--grammar4 .lesson-link:not(.lesson-link--main) .lesson-kind {
+            width: max-content;
+            padding: 2px 6px;
+            font-size: 0.62rem;
+        }
+
+        .path-card--grammar4 .lesson-link:not(.lesson-link--main) .lesson-title {
+            font-size: 0.82rem;
+            line-height: 1.22;
+        }
+
+        .path-card--grammar4 .lesson-link:not(.lesson-link--main) .lesson-arrow {
+            display: none;
+        }
+
+        .lesson-mini-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: -2px;
+            padding-left: 12px;
+        }
+
+        .lesson-mini-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 11px;
+            border-radius: 999px;
+            text-decoration: none;
+            color: #475569;
+            font-size: 0.78rem;
+            font-weight: 800;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .lesson-mini-link:hover {
+            transform: translateY(-1px);
+            border-color: rgba(79, 70, 229, 0.28);
+            box-shadow: 0 12px 22px rgba(15, 23, 42, 0.06);
+        }
+
+        .lesson-link > div {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .lesson-kind {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            background: rgba(226, 232, 240, 0.84);
+            color: #475569;
+        }
+
+        .lesson-title {
+            display: block;
+            margin-top: 0;
+            font-weight: 800;
+            font-size: 0.95rem;
+            line-height: 1.35;
+        }
+
+        .lesson-arrow {
+            flex: 0 0 auto;
+            color: #94a3b8;
+        }
+
+        .staff-note {
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+        }
+
+        .staff-note summary {
+            cursor: pointer;
+            font-weight: 800;
+            color: #475569;
+        }
+
+        .staff-note p {
+            margin: 12px 0 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        body .le-index-summary {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            border-radius: 14px;
+        }
+
+        body .le-index-summary strong {
+            flex: 0 0 auto;
+            margin: 0;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        body .le-progress-track {
+            flex: 1 1 auto;
+            height: 6px;
+        }
+
+        body .le-progress-text {
+            flex: 0 0 auto;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 720px) {
+            .topbar {
+                padding: 13px 14px;
+            }
+
+            .shell {
+                width: min(100% - 20px, 1120px);
+                margin: 12px auto 28px;
+            }
+
+            .hero,
+            .section {
+                padding: 18px;
+                border-radius: 22px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .section__head {
+                align-items: start;
+                flex-direction: column;
+            }
+
+            body .le-index-summary {
+                gap: 8px;
+            }
+
+            body .le-index-summary strong {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+        <link rel="stylesheet" href="../shared/project-topbar-compact.css" />
+
+<style id="sample-link-safety-style">
+  a[data-sample-disabled="true"] {
+    opacity: 0.52 !important;
+    cursor: not-allowed !important;
+    text-decoration: none !important;
+  }
+</style>
+
+<style id="sample-c16-screenshot-layout">
+  @media (min-width: 980px) {
+    body::before,
+    body::after,
+    .hero::after {
+      display: none;
+    }
+
+    body .le-index-summary {
+      display: none !important;
+    }
+
+    .topbar {
+      min-height: 38px;
+      padding: 7px 16px;
+    }
+
+    .shell {
+      display: grid;
+      align-items: start;
+      grid-template-columns: 0.82fr 2.14fr 0.82fr;
+      gap: 10px;
+      width: min(1360px, calc(100% - 24px));
+      margin: 10px auto 24px;
+    }
+
+    .hero {
+      grid-column: 1 / -1;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px 14px;
+      padding: 12px 16px;
+      border-radius: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 2.2vw, 2rem);
+    }
+
+    .hero__badge {
+      padding: 6px 10px;
+      font-size: 0.86rem;
+    }
+
+    .hero__chips {
+      grid-column: auto;
+      justify-content: end;
+      gap: 6px;
+    }
+
+    .hero__chip {
+      padding: 5px 8px;
+      font-size: 0.76rem;
+    }
+
+    .shell > .section {
+      margin-top: 0;
+      padding: 10px;
+      border-radius: 16px;
+    }
+
+    .shell > .section--vocab {
+      grid-column: 1;
+    }
+
+    .shell > .section--grammar {
+      grid-column: 2;
+    }
+
+    .shell > .section--reading {
+      grid-column: 3;
+    }
+
+    .shell > .section--listening,
+    .shell > .section--review,
+    .staff-note {
+      display: none;
+    }
+
+    .section__head {
+      margin-bottom: 7px;
+    }
+
+    .section__eyebrow {
+      display: none;
+    }
+
+    .section h2 {
+      font-size: 1.06rem;
+      line-height: 1.15;
+    }
+
+    .path-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .section--grammar .path-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .path-card {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      row-gap: 6px;
+      padding: 10px;
+      border-radius: 12px;
+    }
+
+    .path-card__badge {
+      padding: 4px 8px;
+      font-size: 0.72rem;
+    }
+
+    .path-card h3 {
+      font-size: 0.86rem;
+      line-height: 1.25;
+    }
+
+    .lesson-list {
+      gap: 4px;
+    }
+
+    .lesson-link {
+      min-height: 30px;
+      gap: 4px;
+      padding: 5px 7px;
+      border-radius: 9px;
+    }
+
+    .lesson-link > div {
+      gap: 5px;
+    }
+
+    .lesson-kind {
+      padding: 2px 5px;
+      font-size: 0.62rem;
+    }
+
+    .lesson-title {
+      font-size: 0.76rem;
+      line-height: 1.2;
+    }
+
+    .lesson-arrow {
+      display: none;
+    }
+
+    .path-card--grammar4 .lesson-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .path-card--grammar4 .lesson-link--main {
+      grid-column: 1 / -1;
+    }
+
+    .path-card--grammar4 .lesson-link:not(.lesson-link--main) {
+      min-height: 30px;
+      gap: 4px;
+      padding: 5px 6px;
+    }
+
+    .path-card--grammar4 .lesson-link:not(.lesson-link--main) .lesson-title {
+      font-size: 0.72rem;
+    }
+  }
+</style>
+
+</head>
+<body>
+<header class="topbar">
+        <a href="../index.html"><i class="fa-solid fa-house"></i> 메인으로</a>
+        <span>16과 챕터 허브</span>
+    </header>
+
+    <main class="shell">
+        <section class="hero">
+            <span class="hero__badge"><i class="fa-solid fa-bolt"></i> 16과</span>
+            <h1>가야금이 사람 키만 해요</h1>
+            <div class="hero__chips">
+                <span class="hero__chip"><i class="fa-solid fa-layer-group"></i> 어휘 자료 5개</span>
+                <span class="hero__chip"><i class="fa-solid fa-book-open"></i> 문법 4개</span>
+                <span class="hero__chip"><i class="fa-solid fa-headphones"></i> 듣기 2개</span>
+                <span class="hero__chip"><i class="fa-solid fa-newspaper"></i> 읽기 1개</span>
+                <span class="hero__chip"><i class="fa-solid fa-comments"></i> 말하기 PRO 4개</span>
+            </div>
+        </section>
+
+        <section class="section section--vocab">
+            <div class="section__head">
+                <div>
+                    <p class="section__eyebrow">Vocabulary</p>
+                    <h2>어휘</h2>
+                </div>
+            </div>
+            <div class="path-grid">
+                <article class="path-card" data-tone="vocab">
+                    <span class="path-card__badge"><i class="fa-solid fa-layer-group"></i> 어휘 메인</span>
+                    <h3>심리 상태 · 악기 · 모양 묘사 어휘</h3>
+                    <div class="lesson-list">
+                        <a class="lesson-link lesson-link--main" href="vocabulary.html">
+                            <div>
+                                <span class="lesson-kind">핵심</span>
+                                <span class="lesson-title">어휘 카드</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">보조 자료 1</span>
+                                <span class="lesson-title">심리 상태 움직임</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="vocab-support-instrument-play.html">
+                            <div>
+                                <span class="lesson-kind">보조 자료 2</span>
+                                <span class="lesson-title">악기 연주 어휘</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">보조 자료 3</span>
+                                <span class="lesson-title">모양, 형태, 촉감 설명하기</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">퀴즈</span>
+                                <span class="lesson-title">어휘 보조자료 통합 퀴즈</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section--grammar">
+            <div class="section__head">
+                <div>
+                    <p class="section__eyebrow">Grammar</p>
+                    <h2>문법</h2>
+                </div>
+            </div>
+            <div class="path-grid">
+                <article class="path-card" data-tone="grammar">
+                    <span class="path-card__badge"><i class="fa-solid fa-1"></i> 문법 1</span>
+                    <h3>N만 하다</h3>
+                    <div class="lesson-list">
+                        <a class="lesson-link lesson-link--main" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">학습</span>
+                                <span class="lesson-title">문법 1 메인 페이지</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">보조 자료 1</span>
+                                <span class="lesson-title">크기 맞추기 게임 (N만 하다)</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">보조 자료 2</span>
+                                <span class="lesson-title">말하기 연습 PRO (크기 비교)</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="path-card" data-tone="grammar">
+                    <span class="path-card__badge"><i class="fa-solid fa-2"></i> 문법 2</span>
+                    <h3>V-(으)ㄹ 생각도 못 하다</h3>
+                    <div class="lesson-list">
+                        <a class="lesson-link lesson-link--main" href="grammar2.html">
+                            <div>
+                                <span class="lesson-kind">학습</span>
+                                <span class="lesson-title">문법 2</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="grammar2-umdu-gauge.html">
+                            <div>
+                                <span class="lesson-kind">보조 자료 1</span>
+                                <span class="lesson-title">엄두 게이지 (정도 판단)</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="grammar2-card-builder-pro.html">
+                            <div>
+                                <span class="lesson-kind">보조 자료 2</span>
+                                <span class="lesson-title">카드 문장 빌더 PRO (이유+행동)</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="grammar2-speaking-pro.html">
+                            <div>
+                                <span class="lesson-kind">보조 자료 3</span>
+                                <span class="lesson-title">말하기 연습 PRO (강한 불가능)</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="path-card" data-tone="grammar">
+                    <span class="path-card__badge"><i class="fa-solid fa-3"></i> 문법 3</span>
+                    <h3>V-(으)ㄹ 만하다</h3>
+                    <div class="lesson-list">
+                        <a class="lesson-link lesson-link--main" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">학습</span>
+                                <span class="lesson-title">문법 3</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">보조 자료 1</span>
+                                <span class="lesson-title">해 볼 만 기준선 (기본 의미)</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">보조 자료 2</span>
+                                <span class="lesson-title">말하기 연습 PRO (추천 · 가치 평가)</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">보조 자료 3</span>
+                                <span class="lesson-title">기준 충족 애니메이션</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="path-card path-card--grammar4" data-tone="grammar">
+                    <span class="path-card__badge"><i class="fa-solid fa-4"></i> 문법 4</span>
+                    <h3>A/V-기로 유명하다 · N(으)로 유명하다</h3>
+                    <div class="lesson-list">
+                        <a class="lesson-link lesson-link--main" href="grammar4.html">
+                            <div>
+                                <span class="lesson-kind">학습</span>
+                                <span class="lesson-title">문법 4</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">보조1</span>
+                                <span class="lesson-title">명성 태그</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">보조2</span>
+                                <span class="lesson-title">베트남 태그</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="grammar4-vietnam-map-match.html">
+                            <div>
+                                <span class="lesson-kind">보조3</span>
+                                <span class="lesson-title">베트남 지도</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">보조4</span>
+                                <span class="lesson-title">베트남 음악 지도</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">보조5</span>
+                                <span class="lesson-title">한국 지도</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">보조6</span>
+                                <span class="lesson-title">베트남 과거/현재</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">보조7</span>
+                                <span class="lesson-title">한국 과거/현재</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">보조8</span>
+                                <span class="lesson-title">말하기 PRO</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section--reading">
+            <div class="section__head">
+                <div>
+                    <p class="section__eyebrow">Reading</p>
+                    <h2>읽기</h2>
+                </div>
+            </div>
+            <div class="path-grid">
+                <article class="path-card" data-tone="reading">
+                    <span class="path-card__badge"><i class="fa-solid fa-newspaper"></i> 읽고 쓰기</span>
+                    <h3>한강공원의 숨은 재미를 찾아서!</h3>
+                    <div class="lesson-list">
+                        <a class="lesson-link lesson-link--main" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">읽기</span>
+                                <span class="lesson-title">한강공원 야외 활동 기사 읽기</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">컷툰</span>
+                                <span class="lesson-title">한강공원 읽기 컷툰 보기</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link lesson-link--main" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">쓰기</span>
+                                <span class="lesson-title">16과 컷 쓰기</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">교사용</span>
+                                <span class="lesson-title">컷 쓰기 전체 바로가기</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section--listening">
+            <div class="section__head">
+                <div>
+                    <p class="section__eyebrow">Listening</p>
+                    <h2>듣기</h2>
+                </div>
+            </div>
+            <div class="path-grid">
+                <article class="path-card" data-tone="listening">
+                    <span class="path-card__badge"><i class="fa-solid fa-headphones"></i> 듣기 묶음</span>
+                    <h3>물건 모양 설명 · 여가 활동 듣기</h3>
+                    <div class="lesson-list">
+                        <a class="lesson-link lesson-link--main" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">듣기 1</span>
+                                <span class="lesson-title">보고서를 안 가져왔어요</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <a class="lesson-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">듣기 2</span>
+                                <span class="lesson-title">연을 만들어 보겠어요</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                        <div class="lesson-link lesson-link--coming">
+                            <div>
+                                <span class="lesson-kind">컷 보기</span>
+                                <span class="lesson-title">실제 이미지 에셋 교체 대기</span>
+                            </div>
+                            <i class="fa-solid fa-hourglass-half lesson-arrow"></i>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section--review">
+            <div class="section__head">
+                <div>
+                    <p class="section__eyebrow">Review</p>
+                    <h2>복습 · 시험</h2>
+                </div>
+            </div>
+            <div class="path-grid">
+                <article class="path-card" data-tone="grammar">
+                    <span class="path-card__badge"><i class="fa-solid fa-clipboard-check"></i> 실전 세트</span>
+                    <h3>16과 어휘·문법 모의고사</h3>
+                    <div class="lesson-list">
+                        <a class="lesson-link lesson-link--main" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">
+                            <div>
+                                <span class="lesson-kind">실전</span>
+                                <span class="lesson-title">자동저장 모의고사</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right lesson-arrow"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <details class="staff-note">
+            <summary>강사용 안내</summary>
+            <p>16과는 교재 소스의 문법과 표현 1·2 구성을 기준으로 정리했습니다. 문법 1은 <code>N만 하다</code>, 문법 2는 <code>V-(으)ㄹ 생각도 못 하다</code>, 문법 3은 <code>V-(으)ㄹ 만하다</code>, 문법 4는 <code>A/V-기로 유명하다 · N(으)로 유명하다</code>로 연결했습니다.</p>
+            <p>읽기는 16과 읽고 쓰기 지문 <code>한강공원의 숨은 재미를 찾아서!</code>를 기준으로 만들었습니다. 지문, 원문 문제, 쓰기 준비 활동은 <code>reading.html</code>에서 확인할 수 있고, 컷툰 시트 3장은 <code>assets/c16/reading-writing/images/cuttoon/</code>에 WebP 에셋으로 정리해 <code>reading-cuttoon.html</code>에 연결했습니다. 컷 쓰기용 개별 이미지는 <code>assets/c16/reading-writing/images/writing-cut/</code>에 10개 WebP로 분리해 <code>writing-cut.html</code>과 <code>writing-cut-teacher.html</code>에서 사용합니다.</p>
+            <p>듣기는 16과 듣고 말하기의 <code>Track 74</code>, <code>Track 75</code> 원음 지문과 시간 흐름을 기준으로 구성했습니다. 원음 파일은 저장소에 넣지 않고 수업 PC의 로컬 음원 폴더 <code>[local-audio-folder]</code>에서 확인했으며, 페이지에서는 <code>Seoul Univ_3B_Trk_74.mp3</code>, <code>Seoul Univ_3B_Trk_75.mp3</code>를 로컬 폴더 연결로 재생합니다. 그림 컷은 <code>assets/c16/listening/images/</code>의 PNG 컷툰 에셋을 원음 타임라인에 맞춰 연결했습니다.</p>
+        </details>
+    </main>
+
+    <script src="../shared/learning-enhancements.js"></script>
+    <script src="../shared/site-copyright.js"></script>
+</body>
+</html>

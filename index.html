@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>웹 보조교재 샘플 페이지</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18202f;
+      --muted: #647084;
+      --line: #d9e0ea;
+      --panel: #fff;
+      --bg: #f5f7fa;
+      --accent: #2563eb;
+      --accent-dark: #1e3a8a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans KR", "Malgun Gothic", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    header {
+      padding: 36px 22px 20px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 36px);
+      line-height: 1.25;
+    }
+    .lead { margin: 0; color: var(--muted); font-size: 15px; }
+    main { padding: 24px 22px 42px; }
+    .sample-list { display: grid; gap: 14px; }
+    .sample-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, .04);
+    }
+    .sample-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .sample-meta span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid #c7d2fe;
+      color: var(--accent-dark);
+      background: #eef2ff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    h2 { margin: 0 0 6px; font-size: 18px; }
+    p { margin: 0 0 12px; }
+    .sub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 2px 0 12px;
+    }
+    .sub-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 5px 10px;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      color: #1d4ed8;
+      background: #eff6ff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .open-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+
+<style id="sample-link-safety-style">
+  a[data-sample-disabled="true"] {
+    opacity: 0.45 !important;
+    cursor: not-allowed !important;
+    text-decoration: line-through !important;
+  }
+</style>
+
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>웹 보조교재 샘플 페이지</h1>
+      <p class="lead">원고에서 다룬 대표 사례와 보조·확장 사례를 논의 순서대로 열람할 수 있도록 구성한 로컬 사본입니다.</p>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <section class="sample-list" aria-label="샘플 페이지 목록">
+        <article class="sample-card">
+          <div class="sample-meta"><span>대표 사례 1</span><span>단원 허브·학습 경로형</span></div>
+          <h2>16과 단원 허브</h2>
+          <p>기성 교재의 단원 항목을 웹 학습 경로로 재조직한 사례입니다. 이 사본에서는 미리보기용으로 일부 페이지만 연결했으며, 어휘 카드와 악기 연주 어휘 자료, 문법 2 관련 샘플을 중심으로 허브의 연결 방식을 확인할 수 있습니다.</p>
+          <div class="sub-links" aria-label="16과 허브 연결 샘플">
+            <a href="c16/vocabulary.html">어휘 카드</a>
+            <a href="c16/vocab-support-instrument-play.html">악기 연주 어휘</a>
+          </div>
+          <a class="open-link" href="c16/index.html">샘플 열기</a>
+        </article>
+        <article class="sample-card">
+          <div class="sample-meta"><span>대표 사례 2</span><span>주목·조작·피드백형</span></div>
+          <h2>17과 문법 2 설명 페이지와 3단계 보조 퀴즈</h2>
+          <p>A-(으)ㄴ/V-는 척하다의 의미와 형태를 문법 해설 페이지에서 먼저 제시하고, 이를 뜻 알기, 모양 만들기, 문맥에서 고르기로 단계화한 사례입니다.</p>
+          <div class="sub-links" aria-label="17과 문법 2 연결 샘플">
+            <a href="c17/grammar2.html">문법 해설 페이지</a>
+            <a href="c17/grammar2-support-quiz.html">3단계 보조 퀴즈</a>
+          </div>
+          <a class="open-link" href="c17/grammar2.html">샘플 열기</a>
+        </article>
+        <article class="sample-card">
+          <div class="sample-meta"><span>대표 사례 3</span><span>시각화·도식화형</span></div>
+          <h2>14과 점진 변화 활동</h2>
+          <p>-을수록의 점진 변화 의미를 화면 변화와 조작으로 구현한 사례입니다.</p>
+          <a class="open-link" href="c14/grammar4-gradual-change.html">샘플 열기</a>
+        </article>
+        <article class="sample-card">
+          <div class="sample-meta"><span>대표 사례 4</span><span>산출·재구성형</span></div>
+          <h2>16과 카드 기반 문장 구성·발화 자기점검 활동</h2>
+          <p>V-(으)ㄹ 생각도 못 하다의 문장 구성, 듣기, 발화, STT 자기점검을 결합한 사례입니다.</p>
+          <a class="open-link" href="c16/grammar2-card-builder-pro.html">샘플 열기</a>
+        </article>
+        <article class="sample-card">
+          <div class="sample-meta"><span>대표 사례 5</span><span>과제화·상황화형</span></div>
+          <h2>15과 가계부 활동</h2>
+          <p>생활비 어휘를 수입, 지출, 저축 선택 과제 안에서 사용하게 한 사례입니다.</p>
+          <a class="open-link" href="c15/vocab-support-household-budget.html">샘플 열기</a>
+        </article>
+        <article class="sample-card">
+          <div class="sample-meta"><span>보조 사례</span><span>학습자 맞춤·지역화형</span></div>
+          <h2>16과 베트남 지도 매칭 활동</h2>
+          <p>N(으)로 유명하다를 베트남 지역 지식과 연결한 보조 사례입니다.</p>
+          <a class="open-link" href="c16/grammar4-vietnam-map-match.html">샘플 열기</a>
+        </article>
+        <article class="sample-card">
+          <div class="sample-meta"><span>확장 사례</span><span>게임형 활동</span></div>
+          <h2>14과 농사 게임</h2>
+          <p>게임형 활동은 본문 상세 분석에서는 제외하고 별도 연구 가능성으로 언급한 사례입니다.</p>
+          <a class="open-link" href="c14/farming-game/index.html">샘플 열기</a>
+        </article>
+      </section>
+      <p class="note">사본에 포함하지 않은 내부 링크는 비활성화했습니다. 발화 인식 기능은 브라우저와 HTTPS/localhost 조건에 따라 작동 여부가 달라질 수 있습니다.</p>
+    </div>
+  </main>
+</body>
+</html>
