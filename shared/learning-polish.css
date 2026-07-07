@@ -1,0 +1,1018 @@
+:root {
+  --polish-ink: #152033;
+  --polish-muted: #647084;
+  --polish-line: rgba(125, 138, 158, 0.22);
+  --polish-panel: rgba(255, 255, 255, 0.92);
+  --polish-shadow-sm: 0 10px 24px rgba(22, 31, 48, 0.08);
+  --polish-shadow-md: 0 18px 42px rgba(22, 31, 48, 0.12);
+  --polish-shadow-lg: 0 28px 72px rgba(22, 31, 48, 0.16);
+  --polish-focus: rgba(37, 99, 235, 0.28);
+  --polish-warm: #f97316;
+  --polish-cool: #0891b2;
+  --polish-green: #16a34a;
+  --polish-violet: #7c3aed;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.polish-scroll-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 9999;
+  width: calc(var(--polish-scroll, 0) * 1%);
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #f97316, #16a34a, #0891b2);
+  box-shadow: 0 0 14px rgba(8, 145, 178, 0.34);
+  transition: width 80ms linear;
+}
+
+body::selection {
+  background: rgba(251, 146, 60, 0.24);
+}
+
+a,
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--polish-focus);
+  outline-offset: 3px;
+}
+
+.topbar,
+.top-nav,
+.sp-nav {
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+}
+
+.nav-current {
+  color: #475569;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+html.polish-no-fa .fa,
+html.polish-no-fa .fa-solid {
+  display: inline-grid;
+  min-width: 1em;
+  place-items: center;
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 900;
+  line-height: 1;
+}
+
+html.polish-no-fa .fa-house::before { content: "⌂"; }
+html.polish-no-fa .fa-list::before { content: "≡"; }
+html.polish-no-fa .fa-layer-group::before { content: "▣"; }
+html.polish-no-fa .fa-book-open::before { content: "▤"; }
+html.polish-no-fa .fa-headphones::before { content: "♪"; }
+html.polish-no-fa .fa-newspaper::before { content: "▧"; }
+html.polish-no-fa .fa-comments::before { content: "말"; font-size: 0.72em; }
+html.polish-no-fa .fa-language::before { content: "한"; }
+html.polish-no-fa .fa-ban::before { content: "×"; }
+html.polish-no-fa .fa-wallet::before { content: "₩"; }
+html.polish-no-fa .fa-battery-quarter::before { content: "▱"; }
+html.polish-no-fa .fa-gauge-high::before { content: "◔"; }
+html.polish-no-fa .fa-microphone-lines::before { content: "◉"; }
+html.polish-no-fa .fa-map::before,
+html.polish-no-fa .fa-map-location-dot::before { content: "⌖"; }
+html.polish-no-fa .fa-tags::before { content: "#"; }
+html.polish-no-fa .fa-star::before { content: "★"; }
+html.polish-no-fa .fa-arrow-left::before { content: "←"; }
+html.polish-no-fa .fa-arrow-right::before { content: "→"; }
+html.polish-no-fa .fa-chevron-right::before { content: "›"; }
+html.polish-no-fa .fa-chevron-up::before { content: "⌃"; }
+html.polish-no-fa .fa-shuffle::before { content: "↝"; }
+html.polish-no-fa .fa-copy::before { content: "▢"; }
+html.polish-no-fa .fa-volume-high::before { content: "♪"; }
+html.polish-no-fa .fa-person-walking::before { content: "걷"; font-size: 0.72em; }
+html.polish-no-fa .fa-rotate-right::before,
+html.polish-no-fa .fa-rotate-left::before { content: "↻"; }
+html.polish-no-fa .fa-bookmark::before { content: "◆"; }
+html.polish-no-fa .fa-plus::before { content: "+"; }
+html.polish-no-fa .fa-minus::before { content: "-"; }
+html.polish-no-fa .fa-image::before { content: "□"; }
+html.polish-no-fa .fa-icons::before { content: "◇"; }
+html.polish-no-fa .fa-calendar-day::before { content: "▦"; }
+html.polish-no-fa .fa-clock-rotate-left::before { content: "◷"; }
+
+.hero,
+.sample-card,
+.section,
+.path-card,
+.card,
+.quiz-card,
+.panel,
+.activity-panel,
+.output,
+.sentence-panel,
+.practice-panel,
+.graph-card,
+.vocab-panel,
+.waste-panel,
+.result-card,
+.floating-card,
+.hud-card,
+.journal-panel,
+.mini-game,
+.dialogue-box {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.sample-card,
+.path-card,
+.card,
+.quiz-card,
+.panel,
+.activity-panel,
+.practice-panel,
+.graph-card,
+.vocab-panel,
+.waste-panel,
+.result-card,
+.floating-card,
+.hud-card {
+  border-color: var(--polish-line);
+  box-shadow: var(--polish-shadow-sm);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sample-card:hover,
+  .path-card:hover,
+  .card:hover,
+  .quiz-card:hover,
+  .panel:hover,
+  .activity-panel:hover,
+  .practice-panel:hover,
+  .graph-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--polish-shadow-md);
+    border-color: rgba(37, 99, 235, 0.24);
+  }
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.24), transparent 34%, rgba(255, 255, 255, 0.18) 68%, transparent),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 18px);
+  opacity: 0.56;
+}
+
+.eyebrow,
+.section__eyebrow,
+.card-tag,
+.section-tag,
+.panel-label,
+.lesson-kind,
+.sample-meta span {
+  letter-spacing: 0;
+}
+
+.sentence,
+.example,
+.mini,
+.chip,
+.hero__chip,
+.badge,
+.context-box,
+.status-box,
+.transcript-box,
+.score-box,
+.vocab-item,
+.option-card,
+.expense-card,
+.waste-slot,
+.instrument-btn,
+.gesture-chip {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.sentence,
+.example,
+.mini,
+.context-box,
+.status-box,
+.transcript-box,
+.score-box {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.btn,
+.link-btn,
+.open-link,
+.primary-button,
+.secondary-button,
+.mini-button,
+.reset-btn,
+.next-btn,
+.sp-btn,
+.mode-button,
+.view-toggle__button,
+.zoom-button,
+.instrument-btn,
+.lang-toggle__btn,
+.translation-toggle,
+.choice,
+.lesson-link,
+.sample-card a {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 170ms ease,
+    box-shadow 170ms ease,
+    border-color 170ms ease,
+    background-color 170ms ease,
+    color 170ms ease,
+    opacity 170ms ease;
+}
+
+button:disabled,
+.btn[aria-disabled="true"] {
+  transform: none;
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):hover,
+  .link-btn:hover,
+  .open-link:hover,
+  .primary-button:not(:disabled):hover,
+  .secondary-button:not(:disabled):hover,
+  .mini-button:not(:disabled):hover,
+  .reset-btn:not(:disabled):hover,
+  .next-btn:not(:disabled):hover,
+  .sp-btn:not(:disabled):hover,
+  .mode-button:not(:disabled):hover,
+  .view-toggle__button:not(:disabled):hover,
+  .zoom-button:not(:disabled):hover,
+  .instrument-btn:not(:disabled):hover,
+  .translation-toggle:not(:disabled):hover,
+  .lesson-link:hover,
+  .choice:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--polish-shadow-sm);
+  }
+}
+
+.polish-ripple {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: var(--ripple-x);
+  top: var(--ripple-y);
+  pointer-events: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.46);
+  transform: translate(-50%, -50%) scale(1);
+  animation: polish-ripple 620ms ease-out forwards;
+}
+
+.polish-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 520ms ease,
+    transform 520ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.polish-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.choice.correct,
+.feedback.ok,
+.quiz-feedback.ok,
+.option-card.save,
+.vocab-item.seen {
+  box-shadow: 0 10px 26px rgba(22, 163, 74, 0.12);
+}
+
+.choice.wrong,
+.feedback.bad,
+.quiz-feedback.bad,
+.option-card.waste {
+  box-shadow: 0 10px 26px rgba(225, 29, 72, 0.12);
+}
+
+.progress,
+.time-track,
+.parttime-progress,
+.piggy-fill,
+.meter {
+  overflow: hidden;
+  box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.progress-bar,
+.time-progress-fill,
+#piggy-fill-bar,
+#parttime-progress-bar,
+.meter-fill,
+.story-progress-fill {
+  background-size: 24px 24px;
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.28) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.28) 75%,
+    transparent 75%,
+    transparent
+  );
+  animation: polish-stripes 1.4s linear infinite;
+}
+
+.source-image,
+.quiz-image,
+.map-image,
+.image-stage img,
+.card-grid img,
+.canvas-frame canvas {
+  image-rendering: auto;
+}
+
+html.polish-route-home header {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.92)),
+    repeating-linear-gradient(90deg, rgba(37, 99, 235, 0.05) 0 1px, transparent 1px 24px);
+}
+
+html.polish-route-home .sample-list {
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  align-items: stretch;
+}
+
+html.polish-route-home .sample-card {
+  display: flex;
+  min-height: 250px;
+  flex-direction: column;
+  border-radius: 14px;
+}
+
+html.polish-route-home .sample-card::before {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 4px;
+  margin-bottom: 13px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--polish-warm), var(--polish-cool));
+}
+
+html.polish-route-home .open-link {
+  width: max-content;
+  margin-top: auto;
+}
+
+html.polish-route-home .sample-visual {
+  position: relative;
+  display: grid;
+  min-height: 116px;
+  margin: 2px 0 14px;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid rgba(125, 138, 158, 0.18);
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(241, 245, 249, 0.84)),
+    repeating-linear-gradient(135deg, rgba(8, 145, 178, 0.08) 0 1px, transparent 1px 16px);
+}
+
+html.polish-route-home .sample-visual img {
+  width: min(84%, 220px);
+  max-height: 104px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 18px rgba(15, 23, 42, 0.16));
+}
+
+html.polish-route-home .sample-visual--pair {
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 10px;
+}
+
+html.polish-route-home .sample-visual--pair img {
+  width: 100%;
+}
+
+html.polish-route-home .sample-visual__symbol {
+  display: grid;
+  width: 78px;
+  height: 78px;
+  place-items: center;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #0f766e;
+  font-size: 38px;
+  font-weight: 900;
+  box-shadow: var(--polish-shadow-sm);
+}
+
+html.polish-route-c16-hub .path-grid {
+  gap: 16px;
+}
+
+html.polish-route-c16-hub .path-card {
+  position: relative;
+  overflow: hidden;
+}
+
+html.polish-route-c16-hub .path-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--vocab, #fb923c), var(--grammar, #4f46e5), var(--listening, #0f766e));
+  opacity: 0.72;
+}
+
+html.polish-route-c16-hub .lesson-link {
+  border-radius: 14px;
+}
+
+html.polish-route-c16-hub .lesson-link--main {
+  box-shadow: 0 12px 28px rgba(79, 70, 229, 0.1);
+}
+
+html.polish-route-grammar .hero,
+html.polish-route-grammar .quiz-card {
+  position: relative;
+  overflow: hidden;
+}
+
+html.polish-route-grammar .sentence {
+  border-left-width: 5px;
+}
+
+html.polish-route-grammar .example,
+html.polish-route-grammar .mini {
+  border-radius: 18px;
+}
+
+html.polish-route-grammar .choice {
+  min-height: 48px;
+}
+
+html.polish-route-grammar .concept-ladder {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+html.polish-route-grammar .concept-ladder::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 50%;
+  z-index: -1;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(249, 115, 22, 0.28), rgba(22, 163, 74, 0.24), rgba(8, 145, 178, 0.26));
+}
+
+html.polish-route-grammar .concept-step {
+  position: relative;
+  z-index: 1;
+  min-height: 86px;
+  padding: 13px;
+  overflow: hidden;
+  border: 1px solid rgba(125, 138, 158, 0.22);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.78)),
+    repeating-linear-gradient(135deg, rgba(251, 146, 60, 0.07) 0 1px, transparent 1px 14px);
+  box-shadow: var(--polish-shadow-sm);
+}
+
+html.polish-route-grammar .concept-step::after {
+  content: attr(data-step);
+  position: absolute;
+  right: 10px;
+  bottom: 4px;
+  color: rgba(15, 23, 42, 0.08);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+html.polish-route-grammar .concept-step span {
+  display: block;
+  color: var(--polish-muted);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+html.polish-route-grammar .concept-step strong {
+  display: block;
+  margin-top: 7px;
+  color: var(--polish-ink);
+  font-size: 16px;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+html.polish-route-grammar .concept-step.is-target {
+  border-color: rgba(249, 115, 22, 0.32);
+  background:
+    linear-gradient(180deg, rgba(255, 247, 237, 0.96), rgba(255, 237, 213, 0.72)),
+    repeating-linear-gradient(135deg, rgba(249, 115, 22, 0.09) 0 1px, transparent 1px 14px);
+}
+
+@media (max-width: 720px) {
+  html.polish-route-grammar .concept-ladder {
+    grid-template-columns: 1fr;
+  }
+
+  html.polish-route-grammar .concept-ladder::before {
+    left: 24px;
+    right: auto;
+    top: 24px;
+    bottom: 24px;
+    width: 4px;
+    height: auto;
+    background: linear-gradient(180deg, rgba(249, 115, 22, 0.28), rgba(22, 163, 74, 0.24), rgba(8, 145, 178, 0.26));
+  }
+
+  html.polish-route-grammar .concept-step {
+    min-height: 72px;
+  }
+}
+
+html.polish-route-grammar-support .image-stage,
+html.polish-route-grammar-support .map-canvas,
+html.polish-route-grammar-support .sentence-strip {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.62), var(--polish-shadow-sm);
+}
+
+html.polish-route-grammar-support .card-grid > *,
+html.polish-route-grammar-support .tag-grid > *,
+html.polish-route-grammar-support .deck > * {
+  transition:
+    transform 190ms ease,
+    box-shadow 190ms ease,
+    border-color 190ms ease,
+    opacity 190ms ease;
+}
+
+html.polish-route-grammar-support .pin {
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+}
+
+html.polish-route-grammar-support .pin.is-active {
+  box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.18), 0 14px 28px rgba(15, 23, 42, 0.2);
+}
+
+html.polish-route-grammar-support .tag-button.is-active,
+html.polish-route-grammar-support .mini-button.is-active {
+  box-shadow: 0 14px 30px rgba(8, 145, 178, 0.14);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.polish-route-grammar-support .card-grid > *:hover,
+  html.polish-route-grammar-support .tag-grid > *:hover,
+  html.polish-route-grammar-support .deck > *:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: var(--polish-shadow-md);
+  }
+}
+
+html.polish-route-vocab .quiz-card,
+html.polish-route-vocab #card-view .card,
+html.polish-route-vocab .language-tab,
+html.polish-route-vocab .mode-btn {
+  border-radius: 16px;
+}
+
+html.polish-route-instrument body {
+  background-attachment: fixed;
+}
+
+html.polish-route-instrument #instrumentCanvas {
+  border-radius: 24px;
+  box-shadow: var(--polish-shadow-lg);
+}
+
+html.polish-route-instrument .gesture-chip.is-active {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 28px rgba(8, 145, 178, 0.18);
+}
+
+html.polish-route-instrument .instrument-btn {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 22px;
+}
+
+html.polish-route-instrument .instrument-btn::after {
+  content: attr(data-verb);
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 6px;
+  display: grid;
+  min-height: 14px;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(255, 248, 236, 0.13);
+  color: rgba(255, 248, 236, 0.78);
+  font-size: 0.68rem;
+  font-weight: 900;
+  line-height: 1;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+html.polish-route-instrument .instrument-btn[aria-selected="true"]::after {
+  background: rgba(217, 155, 36, 0.22);
+  color: #7c2d12;
+  transform: translateY(-1px);
+}
+
+html.polish-route-instrument .instrument-btn[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 4px 8px 22px;
+  pointer-events: none;
+  border-radius: 6px;
+  background: linear-gradient(110deg, transparent 0 28%, rgba(217, 155, 36, 0.24) 48%, transparent 68% 100%);
+  background-size: 220% 100%;
+  background-position: 130% 0;
+  animation: polish-instrument-sheen 2.8s ease-in-out infinite;
+}
+
+html.polish-route-budget .app-shell {
+  filter: drop-shadow(0 28px 56px rgba(34, 24, 14, 0.14));
+}
+
+html.polish-route-budget .wallet-zone,
+html.polish-route-budget .piggy-zone,
+html.polish-route-budget .parttime-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), var(--polish-shadow-sm);
+}
+
+html.polish-route-budget .option-card.save {
+  border-color: rgba(22, 163, 74, 0.34);
+}
+
+html.polish-route-budget .option-card.waste {
+  border-color: rgba(225, 29, 72, 0.28);
+}
+
+html.polish-route-budget .expense-card.active {
+  outline: 3px solid rgba(47, 107, 181, 0.18);
+  outline-offset: 3px;
+}
+
+html.polish-route-budget .expense-card.active:not(.done)::after {
+  content: "지금";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  min-width: 38px;
+  min-height: 24px;
+  place-items: center;
+  border-radius: 999px;
+  background: #2f6bb5;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 900;
+  box-shadow: 0 8px 18px rgba(47, 107, 181, 0.2);
+}
+
+html.polish-route-budget .drop-target.hovered {
+  outline: 3px solid rgba(47, 143, 88, 0.24);
+  outline-offset: 4px;
+  transform: translateY(-2px);
+}
+
+html.polish-route-budget .wallet-handle {
+  animation: polish-wallet-breathe 2.4s ease-in-out infinite;
+}
+
+html.polish-route-farming .canvas-frame {
+  box-shadow: 0 32px 88px rgba(33, 66, 43, 0.28);
+}
+
+html.polish-route-farming .hud-card,
+html.polish-route-farming .floating-card,
+html.polish-route-farming .journal-panel {
+  backdrop-filter: blur(14px);
+}
+
+html.polish-route-farming #startCard {
+  z-index: 8;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 251, 238, 0.96));
+}
+
+html.polish-route-farming .hud-overlay {
+  z-index: 5;
+}
+
+html.polish-route-farming .canvas-frame:has(#startCard:not(.hidden)) .hud-topbar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.polish-route-farming .touch-action,
+html.polish-route-farming .primary-button {
+  box-shadow: 0 12px 28px rgba(37, 99, 54, 0.18);
+}
+
+html.polish-route-speaking .sp-card,
+html.polish-route-speaking .feedback-card {
+  box-shadow: var(--polish-shadow-sm);
+}
+
+@media (min-width: 1120px) {
+  html.polish-route-speaking body.speaking-pro-page::before,
+  html.polish-route-speaking body.speaking-pro-page::after {
+    position: fixed;
+    top: 122px;
+    z-index: 0;
+    width: min(250px, calc((100vw - 520px) / 2 - 48px));
+    min-height: 360px;
+    padding: 22px;
+    pointer-events: none;
+    white-space: pre-line;
+    border: 1px solid rgba(253, 186, 116, 0.28);
+    border-radius: 24px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 247, 237, 0.62)),
+      repeating-linear-gradient(135deg, rgba(249, 115, 22, 0.08) 0 1px, transparent 1px 18px);
+    color: #7c2d12;
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.8;
+    box-shadow: var(--polish-shadow-sm);
+  }
+
+  html.polish-route-speaking body.speaking-pro-page::before {
+    content: "문장 흐름\A\A이유를 먼저 말해요\A↓\A행동을 붙여요\A↓\A생각도 못 해요";
+    left: max(28px, calc((100vw - 980px) / 2 - 190px));
+  }
+
+  html.polish-route-speaking body.speaking-pro-page::after {
+    content: "연습 흐름\A\A듣기\A↓\A천천히 듣기\A↓\A말하기\A↓\A다시 말하기";
+    right: max(28px, calc((100vw - 980px) / 2 - 190px));
+  }
+
+  html.polish-route-speaking main {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+html.polish-route-speaking .sp-record-button {
+  position: relative;
+  isolation: isolate;
+}
+
+html.polish-route-speaking .sp-record-button::before,
+html.polish-route-speaking .sp-record-button::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: -1;
+  border-radius: inherit;
+  border: 2px solid rgba(234, 88, 12, 0.24);
+  opacity: 0;
+  animation: polish-speaking-pulse 2.2s ease-out infinite;
+}
+
+html.polish-route-speaking .sp-record-button::after {
+  animation-delay: 0.75s;
+}
+
+@keyframes polish-speaking-pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.94);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+html.polish-route-gradual .motion-card {
+  border-left: 6px solid var(--grow, #0ea5e9);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+html.polish-route-gradual .motion-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.1);
+}
+
+html.polish-route-gradual .motion-card .pattern {
+  position: relative;
+}
+
+html.polish-route-gradual .motion-card .pattern::before {
+  content: "점점";
+  position: absolute;
+  top: -12px;
+  right: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.12);
+  color: #0369a1;
+  font-size: 0.72rem;
+  font-weight: 900;
+  line-height: 1;
+  transform: rotate(-4deg);
+}
+
+html.polish-route-gradual .motion-card[data-direction="shrink"] .pattern::before,
+html.polish-route-gradual .motion-card[data-direction="decrease"] .pattern::before {
+  background: rgba(249, 115, 22, 0.14);
+  color: #c2410c;
+}
+
+html.polish-route-gradual .motion-card[data-direction="rise"] .pattern::before {
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c;
+}
+
+html.polish-route-gradual .motion-card[data-direction="fall"] .pattern::before {
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+html.polish-route-gradual .motion-card[data-direction="increase"] .pattern::before {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+}
+
+html.polish-route-gradual .motion-card[data-direction="shrink"] {
+  border-left-color: var(--shrink, #f97316);
+}
+
+html.polish-route-gradual .motion-card[data-direction="rise"] {
+  border-left-color: var(--rise, #ef4444);
+}
+
+html.polish-route-gradual .motion-card[data-direction="fall"] {
+  border-left-color: var(--fall, #2563eb);
+}
+
+html.polish-route-gradual .motion-card[data-direction="increase"] {
+  border-left-color: var(--increase, #16a34a);
+}
+
+html.polish-route-gradual .motion-card[data-direction="decrease"] {
+  border-left-color: var(--decrease, #e11d48);
+}
+
+html.polish-route-gradual .media-frame,
+html.polish-route-gradual .amount-frame {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.66), 0 16px 34px rgba(15, 23, 42, 0.09);
+}
+
+html.polish-route-gradual .stage-chip,
+html.polish-route-gradual .scene-chip,
+html.polish-route-gradual .metric {
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+}
+
+html.polish-route-c17 .tab-btn,
+html.polish-route-c17 .nav-link,
+html.polish-route-c17 .stage-nav button {
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+img {
+  max-width: 100%;
+}
+
+[data-sample-disabled="true"] {
+  filter: grayscale(0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .polish-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar,
+  .top-nav,
+  .sp-nav {
+    min-height: 44px;
+  }
+
+  .hero,
+  .sample-card,
+  .section,
+  .path-card,
+  .card,
+  .quiz-card,
+  .panel,
+  .activity-panel,
+  .practice-panel,
+  .graph-card,
+  .vocab-panel,
+  .waste-panel,
+  .result-card,
+  .floating-card,
+  .hud-card {
+    border-radius: 18px;
+  }
+}
+
+@keyframes polish-ripple {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(18);
+  }
+}
+
+@keyframes polish-stripes {
+  to {
+    background-position: 24px 0;
+  }
+}
+
+@keyframes polish-instrument-sheen {
+  0%,
+  42% {
+    background-position: 130% 0;
+  }
+  72%,
+  100% {
+    background-position: -30% 0;
+  }
+}
+
+@keyframes polish-wallet-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}

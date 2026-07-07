@@ -420,13 +420,13 @@
     <link rel="stylesheet" href="../shared/project-topbar-compact.css" />
 
 <style id="sample-link-safety-style">
-  a[] {
+  a[data-sample-disabled="true"] {
     opacity: 0.45 !important;
     cursor: not-allowed !important;
     text-decoration: line-through !important;
   }
 </style>
-
+  <link rel="stylesheet" href="../shared/learning-polish.css" />
 </head>
 <body>
 <nav class="topbar">
@@ -439,16 +439,30 @@
 
     <main class="shell">
         <section class="hero">
-            <p class="eyebrow">Grammar 4</p>
+            <p class="eyebrow">문법 4</p>
             <h1>A/V-기로 유명하다 · N(으)로 유명하다</h1>
             <p class="lead">어떤 장소나 대상이 무엇 때문에 잘 알려져 있는지 소개할 때 쓰는 표현입니다. 특징이나 평가를 말하면 <code>기로 유명하다</code>, 대표 명사를 말하면 <code>(으)로 유명하다</code>를 씁니다.</p>
             <div class="chips">
                 <span class="chip"><i class="fa-solid fa-star"></i> 아름답기로 유명해요</span>
                 <span class="chip"><i class="fa-solid fa-landmark"></i> 만리장성으로 유명해요</span>
-                <span class="chip"><i class="fa-solid fa-location-dot"></i> 스킨스쿠버로 유명해요</span>
+                <span class="chip"><i class="fa-solid fa-location-dot"></i> 한라산으로 유명해요</span>
                 <button class="translation-toggle" type="button" data-vi-toggle aria-pressed="false">
-                    <i class="fa-solid fa-language"></i> Tiếng Việt
+                    <i class="fa-solid fa-language"></i> 베트남어 도움 닫힘
                 </button>
+            </div>
+            <div class="concept-ladder" aria-label="유명함 표현 고르는 흐름">
+                <div class="concept-step" data-step="1">
+                    <span>특징</span>
+                    <strong>아름답다 · 좋다</strong>
+                </div>
+                <div class="concept-step" data-step="2">
+                    <span>명사</span>
+                    <strong>비빔밥 · 한라산</strong>
+                </div>
+                <div class="concept-step is-target" data-step="3">
+                    <span>표현</span>
+                    <strong>기로 / (으)로 유명해요</strong>
+                </div>
             </div>
             <div class="vi-panel" data-vi-panel hidden>
                 <p><strong>Giải thích ngắn:</strong> Dùng hai mẫu này khi giới thiệu một nơi, người hoặc vật nổi tiếng vì một lý do nào đó.</p>
@@ -512,7 +526,7 @@
         </section>
 
         <section class="section card">
-            <p class="eyebrow">Examples</p>
+            <p class="eyebrow">예문</p>
             <h2>소개 글에 바로 넣어 보세요</h2>
             <div class="vi-panel" data-vi-panel hidden>
                 <p>Khi viết đoạn giới thiệu, hãy chọn đúng loại lý do: đặc điểm thì dùng <code>기로 유명해요</code>, danh từ thì dùng <code>(으)로 유명해요</code>.</p>
@@ -524,7 +538,7 @@
                 </div>
                 <div class="mini">
                     <strong>제주도</strong>
-                    <p>제주도는 스킨스쿠버로 유명해요.</p>
+                    <p>제주도는 한라산으로 유명해요.</p>
                 </div>
                 <div class="mini">
                     <strong>한탄강 캠핑장</strong>
@@ -540,7 +554,7 @@
         <section class="section quiz" aria-labelledby="quizTitle">
             <div class="quiz-head">
                 <div>
-                    <p class="eyebrow">Quick Check</p>
+                    <p class="eyebrow">확인 문제</p>
                     <h2 id="quizTitle">유명함 표현 고르기</h2>
                 </div>
                 <span id="count" class="count">1 / 4</span>
@@ -555,7 +569,7 @@
         </section>
 
         <section class="section card">
-            <p class="eyebrow">Speaking</p>
+            <p class="eyebrow">말하기</p>
             <h2>한 줄 소개로 연습해요</h2>
             <p>장소를 말한 뒤, 특징이면 <code>기로 유명해요</code>, 대표 명사면 <code>(으)로 유명해요</code>를 고르면 됩니다.</p>
             <div class="vi-panel" data-vi-panel hidden>
@@ -563,18 +577,18 @@
             </div>
             <div class="sentence">우리 고향은 음식이 맛있기로 유명해요. / 우리 고향은 사과로 유명해요.</div>
             <div class="actions">
-                <a class="btn primary" href="#"><i class="fa-solid fa-tags"></i> 명성 태그 매칭</a>
-                <a class="btn primary" href="#"><i class="fa-solid fa-map-location-dot"></i> 베트남 버전</a>
-                <a class="btn primary" href="grammar4-vietnam-map-match.html"><i class="fa-solid fa-map"></i> 지도 버전</a>
-                <a class="btn primary" href="#"><i class="fa-solid fa-map-location-dot"></i> 한국 명소 지도</a>
-                <a class="btn primary" href="#"><i class="fa-solid fa-code-compare"></i> 베트남 과거와 현재</a>
-                <a class="btn primary" href="#"><i class="fa-solid fa-map-location-dot"></i> 한국 과거와 현재</a>
-                <a class="btn primary" href="#"><i class="fa-solid fa-microphone-lines"></i> 문법 4 말하기 PRO</a>
+                <a class="btn primary" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다"><i class="fa-solid fa-tags"></i> 유명한 이유 맞추기</a>
+                <a class="btn primary" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다"><i class="fa-solid fa-map-location-dot"></i> 베트남 예시</a>
+                <a class="btn primary" href="grammar4-vietnam-map-match.html"><i class="fa-solid fa-map"></i> 지도 예시</a>
+                <a class="btn primary" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다"><i class="fa-solid fa-map-location-dot"></i> 한국 명소 지도</a>
+                <a class="btn primary" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다"><i class="fa-solid fa-code-compare"></i> 베트남 과거와 현재</a>
+                <a class="btn primary" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다"><i class="fa-solid fa-map-location-dot"></i> 한국 과거와 현재</a>
+                <a class="btn primary" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다"><i class="fa-solid fa-microphone-lines"></i> 문법 4 말하기 연습</a>
             </div>
         </section>
 
         <nav class="footer" aria-label="문법 이동">
-            <a class="btn" href="#"><i class="fa-solid fa-arrow-left"></i> 문법 3</a>
+            <a class="btn" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다"><i class="fa-solid fa-arrow-left"></i> 문법 3</a>
             <a class="btn primary" href="index.html">16과 목록 <i class="fa-solid fa-arrow-right"></i></a>
         </nav>
     </main>
@@ -615,16 +629,64 @@
         const resetBtn = document.getElementById('resetBtn');
         const translationToggle = document.querySelector('[data-vi-toggle]');
         const translationPanels = Array.from(document.querySelectorAll('[data-vi-panel]'));
-        const state = { index: 0, score: 0, answered: false };
+        const storageKey = 'koreall133:c16:grammar4:quiz';
+
+        function loadProgress() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+                if (!saved || typeof saved !== 'object') return null;
+                return {
+                    index: Math.min(Math.max(Number(saved.index) || 0, 0), quiz.length - 1),
+                    score: Math.min(Math.max(Number(saved.score) || 0, 0), quiz.length),
+                    complete: saved.complete === true
+                };
+            } catch (error) {
+                return null;
+            }
+        }
+
+        const savedProgress = loadProgress();
+        const state = {
+            index: savedProgress ? savedProgress.index : 0,
+            score: savedProgress ? savedProgress.score : 0,
+            answered: false,
+            complete: savedProgress ? savedProgress.complete : false
+        };
+
+        function saveProgress() {
+            try {
+                localStorage.setItem(storageKey, JSON.stringify({
+                    index: state.index,
+                    score: state.score,
+                    complete: state.complete
+                }));
+            } catch (error) {
+                // 저장이 막혀도 문제 풀이는 계속할 수 있어야 합니다.
+            }
+        }
+
+        function clearProgress() {
+            try {
+                localStorage.removeItem(storageKey);
+            } catch (error) {
+                // 저장소를 지우지 못해도 화면은 초기화합니다.
+            }
+        }
 
         function setTranslationVisible(isVisible) {
             translationToggle.setAttribute('aria-pressed', String(isVisible));
+            translationToggle.innerHTML = '<i class="fa-solid fa-language"></i> ' + (isVisible ? '베트남어 도움 열림' : '베트남어 도움 닫힘');
             translationPanels.forEach(function (panel) {
                 panel.hidden = !isVisible;
             });
         }
 
         function render() {
+            if (state.complete) {
+                summary();
+                return;
+            }
+
             const item = quiz[state.index];
             state.answered = false;
             promptEl.textContent = item.prompt;
@@ -657,6 +719,8 @@
         }
 
         function summary() {
+            state.complete = true;
+            saveProgress();
             promptEl.textContent = '완료: ' + state.score + ' / ' + quiz.length;
             choicesEl.innerHTML = '<div class="sentence">특징이면 “기로 유명해요”, 대표 명사이면 “(으)로 유명해요”를 고르면 됩니다.</div>';
             feedbackEl.className = 'feedback';
@@ -671,12 +735,16 @@
                 return;
             }
             state.index += 1;
+            state.complete = false;
+            saveProgress();
             render();
         });
 
         resetBtn.addEventListener('click', function () {
             state.index = 0;
             state.score = 0;
+            state.complete = false;
+            clearProgress();
             render();
         });
 
@@ -687,5 +755,6 @@
         render();
     </script>
     <script src="../shared/site-copyright.js"></script>
+  <script src="../shared/learning-polish.js"></script>
 </body>
 </html>

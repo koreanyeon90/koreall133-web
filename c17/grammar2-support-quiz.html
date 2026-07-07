@@ -12,19 +12,19 @@
     <link rel="stylesheet" href="grammar-support-quiz.css" />
 
 <style id="sample-link-safety-style">
-  a[] {
+  a[data-sample-disabled="true"] {
     opacity: 0.45 !important;
     cursor: not-allowed !important;
     text-decoration: line-through !important;
   }
 </style>
-
+  <link rel="stylesheet" href="../shared/learning-polish.css" />
 </head>
 <body>
 <nav class="topbar" aria-label="상단 이동">
         <a href="../index.html"><i class="fa-solid fa-house"></i> 메인</a>
         <span>|</span>
-        <a href="#">17과 목록</a>
+        <a href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">17과 목록</a>
         <span>|</span>
         <a href="grammar2.html">문법 2</a>
         <span>|</span>
@@ -34,13 +34,13 @@
     <main class="shell">
         <section class="hero">
             <div>
-                <p class="eyebrow">Grammar 2 Support Quiz</p>
+                <p class="eyebrow">문법 2 보조 퀴즈</p>
                 <h1>문법 2 보조 퀴즈: A-(으)ㄴ/V-는 척하다</h1>
                 <p class="lead">뜻을 먼저 보고, 형용사와 동사 모양을 나누고, 쉬운 문맥에서 골라 보세요. 각 단계는 4문항입니다.</p>
             </div>
             <div class="hero-actions">
                 <a class="link-btn" href="grammar2.html"><i class="fa-solid fa-book-open"></i> 문법 2 학습</a>
-                <a class="link-btn primary" href="#">문법 1 퀴즈 <i class="fa-solid fa-arrow-left"></i></a>
+                <a class="link-btn primary" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">문법 1 퀴즈 <i class="fa-solid fa-arrow-left"></i></a>
             </div>
         </section>
 
@@ -64,7 +64,7 @@
                         <p id="contextKo" class="context-text"></p>
                     </article>
                     <article class="context-box vi">
-                        <span class="context-label">Tiếng Việt</span>
+                        <span class="context-label">베트남어</span>
                         <p id="contextVi" class="context-text"></p>
                     </article>
                 </div>
@@ -219,5 +219,6 @@
     </script>
     <script src="grammar-support-quiz.js"></script>
     <script src="../shared/site-copyright.js"></script>
+  <script src="../shared/learning-polish.js"></script>
 </body>
 </html>

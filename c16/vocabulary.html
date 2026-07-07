@@ -164,7 +164,7 @@
     text-decoration: line-through !important;
   }
 </style>
-
+  <link rel="stylesheet" href="../shared/learning-polish.css" />
 </head>
 <body class="bg-blue-50 min-h-screen flex flex-col items-center justify-center p-4">
 <nav id="injected-global-nav" class="injected-global-nav">
@@ -194,8 +194,8 @@
     <div id="card-view" class="w-full max-w-6xl">
         <div class="flex flex-wrap justify-center gap-3 mb-6">
             <button id="start-quiz-btn" class="px-6 py-3 font-bold text-white bg-blue-500 rounded-lg shadow-md hover:bg-blue-600 transition-all duration-300">퀴즈 시작하기</button>
-            <button id="start-choseong-quiz-btn" class="px-6 py-3 font-bold text-white bg-purple-500 rounded-lg shadow-md hover:bg-purple-600 transition-all duration-300">초성퀴즈 시작하기</button>
-            <button id="start-image-quiz-btn" class="px-6 py-3 font-bold text-white bg-amber-500 rounded-lg shadow-md hover:bg-amber-600 transition-all duration-300">그림퀴즈 시작하기</button>
+            <button id="start-choseong-quiz-btn" class="px-6 py-3 font-bold text-white bg-purple-500 rounded-lg shadow-md hover:bg-purple-600 transition-all duration-300">초성 퀴즈 시작하기</button>
+            <button id="start-image-quiz-btn" class="px-6 py-3 font-bold text-white bg-amber-500 rounded-lg shadow-md hover:bg-amber-600 transition-all duration-300">그림 퀴즈 시작하기</button>
         </div>
         <div id="game-board" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
     </div>
@@ -237,7 +237,7 @@
         </div>
         <div class="flex flex-wrap justify-center gap-4 mt-6">
             <button id="capture-btn" class="px-6 py-3 font-bold text-white bg-teal-500 rounded-lg shadow-md hover:bg-teal-600 transition-all duration-300">
-                <span id="capture-text">결과 캡처하기</span> 📸
+                <span id="capture-text">결과 그림 저장</span> 📸
             </button>
             <button id="restart-quiz-btn" class="px-6 py-3 font-bold text-white bg-blue-500 rounded-lg shadow-md hover:bg-blue-600 transition-all duration-300">퀴즈 다시 풀기</button>
             <button id="back-to-cards-btn" class="px-6 py-3 font-bold text-gray-700 bg-gray-200 rounded-lg shadow-md hover:bg-gray-300 transition-all duration-300">어휘 카드 보기</button>
@@ -868,6 +868,7 @@
             let combo = 0;
             let quizResults = [];
             let currentQuizMode = 'normal';
+            const quizProgressKey = 'koreall133:c16:vocabulary:quiz-progress:v1';
 
             const colorMap = {
                 blue: { bg: 'bg-blue-50', text: 'text-blue-800', cardBack: 'bg-blue-500' },
@@ -1129,8 +1130,8 @@
                     const savedData = localStorage.getItem(localStorageKey);
                     if (savedData) {
                         const result = JSON.parse(savedData);
-                        const modeLabelMap = { normal: '일반퀴즈', choseong: '초성퀴즈', image: '그림퀴즈' };
-                        const modeLabel = modeLabelMap[result.mode] || '일반퀴즈';
+                        const modeLabelMap = { normal: '기본 퀴즈', choseong: '초성 퀴즈', image: '그림 퀴즈' };
+                        const modeLabel = modeLabelMap[result.mode] || '기본 퀴즈';
                         lastScoreDisplayEl.textContent = `최근 점수(${modeLabel}): ${result.score}점 (총 ${result.totalQuestions}문제)`;
                         lastScoreDisplayEl.classList.remove('hidden');
                     } else {
@@ -1147,6 +1148,76 @@
                 startImageQuizBtn.disabled = !imageQuizReady;
                 startChoseongQuizBtn.title = imageQuizReady ? '' : '이미지 자료를 연결한 뒤 사용할 수 있습니다.';
                 startImageQuizBtn.title = imageQuizReady ? '' : '이미지 자료를 연결한 뒤 사용할 수 있습니다.';
+            }
+
+            function getQuizItemByWord(language, word) {
+                return allVocabulary[language]?.data.find((item) => item.korean === word) || null;
+            }
+
+            function saveQuizProgress() {
+                if (!currentQuizData.length || currentQuestionIndex >= currentQuizData.length) {
+                    return;
+                }
+                try {
+                    localStorage.setItem(quizProgressKey, JSON.stringify({
+                        language: currentLang,
+                        mode: currentQuizMode,
+                        questionIndex: currentQuestionIndex,
+                        totalScore,
+                        combo,
+                        quizResults,
+                        questionWords: currentQuizData.map((item) => item.korean)
+                    }));
+                } catch (error) {
+                    // 저장이 막혀도 퀴즈는 계속 진행한다.
+                }
+            }
+
+            function clearQuizProgress() {
+                try {
+                    localStorage.removeItem(quizProgressKey);
+                } catch (error) {
+                    // 저장소 접근 실패는 학습 진행을 막지 않는다.
+                }
+            }
+
+            function restoreQuizProgress() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(quizProgressKey) || 'null');
+                    if (!saved || typeof saved !== 'object') {
+                        return false;
+                    }
+
+                    const savedMode = ['normal', 'choseong', 'image'].includes(saved.mode) ? saved.mode : 'normal';
+                    const savedLanguage = savedMode === 'normal' && allVocabulary[saved.language] ? saved.language : 'korean';
+                    const words = Array.isArray(saved.questionWords) ? saved.questionWords : [];
+                    const restoredData = words
+                        .map((word) => getQuizItemByWord(savedLanguage, word))
+                        .filter(Boolean);
+
+                    if (!restoredData.length) {
+                        clearQuizProgress();
+                        return false;
+                    }
+
+                    currentLang = savedLanguage;
+                    currentQuizMode = savedMode;
+                    currentQuizData = restoredData;
+                    currentQuestionIndex = Math.max(0, Math.min(restoredData.length - 1, Number(saved.questionIndex) || 0));
+                    totalScore = Math.max(0, Number(saved.totalScore) || 0);
+                    combo = Math.max(0, Number(saved.combo) || 0);
+                    quizResults = Array.isArray(saved.quizResults) ? saved.quizResults : [];
+
+                    activateLanguageButton(currentLang);
+                    createCardBoard(currentLang);
+                    showView('quiz-view');
+                    showQuizQuestion();
+                    quizFeedbackEl.textContent = '저장된 퀴즈를 이어서 풀어요.';
+                    return true;
+                } catch (error) {
+                    clearQuizProgress();
+                    return false;
+                }
             }
             
             function showView(view) {
@@ -1175,6 +1246,7 @@
                 totalScore = 0;
                 combo = 0;
                 quizResults = [];
+                clearQuizProgress();
                 showView('quiz-view');
                 showQuizQuestion();
             }
@@ -1282,12 +1354,12 @@
                     options = [correctAnswer, ...distractors];
 
                     const isChoseongMode = currentQuizMode === 'choseong';
-                    quizModeLabelEl.textContent = isChoseongMode ? '초성퀴즈' : '그림퀴즈';
+                    quizModeLabelEl.textContent = isChoseongMode ? '초성 퀴즈' : '그림 퀴즈';
                     quizModeLabelEl.classList.remove('hidden');
                     quizImageBoxEl.classList.remove('hidden');
                     const imageMap = isChoseongMode ? koreanChoseongImageMap : koreanMaskedImageMap;
                     quizImageEl.src = imageMap[currentItem.korean] || koreanCardImageMap[currentItem.korean] || '';
-                    quizImageEl.alt = `${currentItem.korean} ${isChoseongMode ? '초성' : '마스킹'} 그림`;
+                    quizImageEl.alt = `${currentItem.korean} ${isChoseongMode ? '초성' : '가린'} 그림`;
                     quizQuestionEl.textContent = isChoseongMode
                         ? '초성 그림의 어휘는 무엇일까요?'
                         : '그림만 보고 어휘를 맞혀 보세요.';
@@ -1304,7 +1376,7 @@
 
                     correctAnswer = currentItem.foreign;
                     options = [correctAnswer, ...distractors];
-                    quizModeLabelEl.textContent = '일반퀴즈';
+                    quizModeLabelEl.textContent = '기본 퀴즈';
                     quizModeLabelEl.classList.remove('hidden');
                     quizImageBoxEl.classList.add('hidden');
                     quizImageEl.removeAttribute('src');
@@ -1316,7 +1388,7 @@
                 quizQuestionNumberEl.textContent = `${currentQuestionIndex + 1} / ${totalQuestions}`;
                 quizOptionsEl.innerHTML = '';
                 quizFeedbackEl.textContent = '';
-                quizComboEl.textContent = (combo > 0) ? `✨ ${combo} 콤보! ✨` : '';
+                quizComboEl.textContent = (combo > 0) ? `✨ ${combo}문제 연속 정답! ✨` : '';
 
                 options.forEach(option => {
                     const optionBtn = document.createElement('button');
@@ -1325,6 +1397,7 @@
                     optionBtn.addEventListener('click', () => handleAnswer(option, correctAnswer, optionBtn));
                     quizOptionsEl.appendChild(optionBtn);
                 });
+                saveQuizProgress();
             }
 
             function handleAnswer(selectedAnswer, correctAnswer, selectedBtn) {
@@ -1356,9 +1429,9 @@
                 }
 
                 const questionLabel = currentQuizMode === 'choseong'
-                    ? `초성퀴즈 ${currentQuestionIndex + 1}`
+                    ? `초성 퀴즈 ${currentQuestionIndex + 1}`
                     : currentQuizMode === 'image'
-                        ? `그림퀴즈 ${currentQuestionIndex + 1}`
+                        ? `그림 퀴즈 ${currentQuestionIndex + 1}`
                         : currentItemLabel();
 
                 quizResults.push({
@@ -1383,9 +1456,9 @@
             function showQuizResult() {
                 showView('result-view');
                 resultTitleEl.textContent = currentQuizMode === 'choseong'
-                    ? '초성퀴즈 완료!'
+                    ? '초성 퀴즈 완료!'
                     : currentQuizMode === 'image'
-                        ? '그림퀴즈 완료!'
+                        ? '그림 퀴즈 완료!'
                         : '퀴즈 완료!';
                 resultScoreEl.textContent = `총 점수: ${totalScore}점`;
                 resultTableBodyEl.innerHTML = '';
@@ -1405,11 +1478,13 @@
                 });
 
                 saveQuizResult();
+                clearQuizProgress();
             }
 
             // Event Listeners
             langButtons.forEach(button => {
                 button.addEventListener('click', () => {
+                    clearQuizProgress();
                     activateLanguageButton(button.dataset.lang);
                     currentLang = button.dataset.lang;
                     createCardBoard(currentLang);
@@ -1435,6 +1510,7 @@
             });
 
             backToCardsBtn.addEventListener('click', () => {
+                clearQuizProgress();
                 createCardBoard(currentLang);
                 showView('card-view');
             });
@@ -1443,7 +1519,7 @@
                 const buttonsContainer = captureBtn.parentElement;
                 buttonsContainer.style.display = 'none';
                 
-                captureText.textContent = '캡처 중...';
+                captureText.textContent = '그림 저장 중...';
                 
                 html2canvas(resultContentToCapture, {
                     scale: 2,
@@ -1455,11 +1531,11 @@
                     a.click();
                     
                     buttonsContainer.style.display = 'flex';
-                    captureText.textContent = '결과 캡처하기';
+                    captureText.textContent = '결과 그림 저장';
                 }).catch(err => {
                     console.error("Capture failed:", err);
                     buttonsContainer.style.display = 'flex';
-                    captureText.textContent = '결과 캡처하기';
+                    captureText.textContent = '결과 그림 저장';
                 });
             });
 
@@ -1469,10 +1545,12 @@
             activateLanguageButton('korean');
             createCardBoard('korean');
             displayLastScore();
+            restoreQuizProgress();
         });
     </script>
     <script src="../shared/learning-enhancements.js"></script>
     <script src="../shared/site-copyright.js"></script>
+  <script src="../shared/learning-polish.js"></script>
 </body>
 </html>
 

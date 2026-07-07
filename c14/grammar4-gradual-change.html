@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="polish-route-gradual">
 <head>
 <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -1336,21 +1336,21 @@
         <link rel="stylesheet" href="../shared/project-topbar-compact.css" />
 
 <style id="sample-link-safety-style">
-  a[] {
+  a[data-sample-disabled="true"] {
     opacity: 0.45 !important;
     cursor: not-allowed !important;
     text-decoration: line-through !important;
   }
 </style>
-
+  <link rel="stylesheet" href="../shared/learning-polish.css" />
 </head>
 <body>
 <nav class="global-nav" aria-label="상단 이동">
         <a href="../index.html">메인</a>
         <span class="nav-divider">|</span>
-        <a href="#">14과 목록</a>
+        <span class="nav-current">14과</span>
         <span class="nav-divider">|</span>
-        <a href="#">문법 4</a>
+        <span class="nav-current">문법 4</span>
     </nav>
 
     <main class="shell">
@@ -1371,5 +1371,6 @@
     </main>
 
     <script src="grammar4-gradual-change.js"></script>
+  <script src="../shared/learning-polish.js"></script>
 </body>
 </html>

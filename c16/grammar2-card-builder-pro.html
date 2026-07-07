@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>16과 문법 2 보조자료 | 카드 문장 빌더 PRO</title>
+    <title>16과 문법 2 보조자료 | 카드로 문장 만들기</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -864,17 +864,17 @@
         @keyframes recordHalo {
             0% {
                 opacity: 0.9;
-                transform: scale(1);
+                filter: brightness(1);
             }
 
             70% {
                 opacity: 0;
-                transform: scale(1.16);
+                filter: brightness(1.08);
             }
 
             100% {
                 opacity: 0;
-                transform: scale(1.16);
+                filter: brightness(1.08);
             }
         }
 
@@ -948,7 +948,7 @@
 
         #recordBtn {
             position: relative;
-            overflow: visible;
+            overflow: hidden;
             isolation: isolate;
             box-shadow: 0 10px 22px rgba(5, 150, 105, 0.18);
         }
@@ -976,8 +976,8 @@
         #recordBtn::after {
             content: "";
             position: absolute;
-            inset: -5px;
-            z-index: -1;
+            inset: 2px;
+            z-index: 0;
             border: 2px solid rgba(5, 150, 105, 0.4);
             border-radius: 10px;
             animation: recordHalo 1.55s ease-out infinite;
@@ -1233,7 +1233,7 @@
             }
 
             #recordBtn::after {
-                inset: -3px;
+                inset: 2px;
                 border-radius: 8px;
             }
 
@@ -1329,13 +1329,13 @@
     <link rel="stylesheet" href="../shared/project-topbar-compact.css" />
 
 <style id="sample-link-safety-style">
-  a[] {
+  a[data-sample-disabled="true"] {
     opacity: 0.45 !important;
     cursor: not-allowed !important;
     text-decoration: line-through !important;
   }
 </style>
-
+  <link rel="stylesheet" href="../shared/learning-polish.css" />
 </head>
 <body>
 <nav class="topbar" aria-label="페이지 이동">
@@ -1344,7 +1344,7 @@
     </nav>
 
     <main class="shell">
-        <section class="layout" aria-label="카드 문장 빌더">
+        <section class="layout" aria-label="카드로 문장 만들기">
             <div class="workspace">
                 <section class="sentence-strip" aria-live="polite">
                     <div class="sentence-tools">
@@ -1363,7 +1363,7 @@
 
                 <section class="panel panel-pick" data-step="1" aria-label="이유 카드">
                     <div class="panel-tools">
-                        <button class="btn ghost icon-only" type="button" id="randomBtn" aria-label="랜덤 조합"><i class="fa-solid fa-shuffle"></i></button>
+                        <button class="btn ghost icon-only" type="button" id="randomBtn" aria-label="무작위 조합"><i class="fa-solid fa-shuffle"></i></button>
                     </div>
                     <div class="card-grid" id="reasonGrid"></div>
                     <div class="custom-row">
@@ -1381,7 +1381,7 @@
                 </section>
             </div>
 
-            <aside class="practice-panel" aria-label="말하기 PRO">
+            <aside class="practice-panel" aria-label="말하기 연습">
                 <div class="pro-target">
                     <p id="proTargetText"></p>
                 </div>
@@ -1423,8 +1423,8 @@
 
         <nav class="footer" aria-label="문법 이동">
             <a class="btn icon-only" href="grammar2.html" aria-label="문법 2"><i class="fa-solid fa-arrow-left"></i></a>
-            <a class="btn icon-only" href="grammar2-umdu-gauge.html" aria-label="엄두 게이지"><i class="fa-solid fa-gauge-high"></i></a>
-            <a class="btn primary icon-only" href="grammar2-speaking-pro.html" aria-label="말하기 PRO 전체 연습"><i class="fa-solid fa-microphone-lines"></i></a>
+            <a class="btn icon-only" href="grammar2-umdu-gauge.html" aria-label="엄두 정도 보기"><i class="fa-solid fa-gauge-high"></i></a>
+            <a class="btn primary icon-only" href="grammar2-speaking-pro.html" aria-label="말하기 전체 연습"><i class="fa-solid fa-microphone-lines"></i></a>
         </nav>
     </main>
 
@@ -1452,14 +1452,18 @@
         ];
 
         const storageKey = 'c16-grammar2-card-builder-pro-v1';
+        const draftStorageKey = 'c16-grammar2-card-builder-pro-draft-v1';
         const RecognitionClass = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const initialDraft = loadDraft();
 
         const state = {
-            reasonId: 'busy',
-            actionId: 'travel',
-            tense: 'present',
-            customReason: '',
-            customActionPhrase: '',
+            reasonId: initialDraft.reasonId,
+            actionId: initialDraft.actionId,
+            tense: initialDraft.tense,
+            customReason: initialDraft.customReason,
+            customActionPhrase: initialDraft.customActionPhrase,
+            customReasonInputValue: initialDraft.customReasonInputValue,
+            customActionInputValue: initialDraft.customActionInputValue,
             isRecording: false,
             recognition: null,
             transcript: '',
@@ -1500,6 +1504,7 @@
         function init() {
             renderCards();
             bindEvents();
+            restoreDraftInputs();
             render();
             if (!RecognitionClass) {
                 refs.statusText.textContent = '음성 인식 불가';
@@ -1545,9 +1550,11 @@
                 if (!card) return;
                 state.reasonId = card.dataset.reason;
                 state.customReason = '';
+                state.customReasonInputValue = '';
                 refs.customReasonInput.value = '';
                 resetSpeech();
                 render();
+                saveDraft();
             });
 
             refs.actionGrid.addEventListener('click', (event) => {
@@ -1555,9 +1562,11 @@
                 if (!card) return;
                 state.actionId = card.dataset.action;
                 state.customActionPhrase = '';
+                state.customActionInputValue = '';
                 refs.customActionInput.value = '';
                 resetSpeech();
                 render();
+                saveDraft();
             });
 
             refs.tenseButtons.forEach((button) => {
@@ -1565,9 +1574,18 @@
                     state.tense = button.dataset.tense;
                     resetSpeech();
                     render();
+                    saveDraft();
                 });
             });
 
+            refs.customReasonInput.addEventListener('input', () => {
+                state.customReasonInputValue = refs.customReasonInput.value;
+                saveDraft();
+            });
+            refs.customActionInput.addEventListener('input', () => {
+                state.customActionInputValue = refs.customActionInput.value;
+                saveDraft();
+            });
             refs.customApplyBtn.addEventListener('click', applyCustom);
             refs.randomBtn.addEventListener('click', randomize);
             refs.copyBtn.addEventListener('click', copySentence);
@@ -1644,8 +1662,11 @@
             if (action) {
                 state.customActionPhrase = action;
             }
+            state.customReasonInputValue = refs.customReasonInput.value;
+            state.customActionInputValue = refs.customActionInput.value;
             resetSpeech();
             render();
+            saveDraft();
         }
 
         function randomize() {
@@ -1655,10 +1676,13 @@
             state.actionId = action.id;
             state.customReason = '';
             state.customActionPhrase = '';
+            state.customReasonInputValue = '';
+            state.customActionInputValue = '';
             refs.customReasonInput.value = '';
             refs.customActionInput.value = '';
             resetSpeech();
             render();
+            saveDraft();
         }
 
         async function copySentence() {
@@ -1992,6 +2016,56 @@
             }
         }
 
+        function loadDraft() {
+            const fallback = {
+                reasonId: 'busy',
+                actionId: 'travel',
+                tense: 'present',
+                customReason: '',
+                customActionPhrase: '',
+                customReasonInputValue: '',
+                customActionInputValue: ''
+            };
+            try {
+                const saved = JSON.parse(localStorage.getItem(draftStorageKey) || 'null');
+                if (!saved || typeof saved !== 'object') {
+                    return fallback;
+                }
+                return {
+                    reasonId: reasons.some((item) => item.id === saved.reasonId) ? saved.reasonId : fallback.reasonId,
+                    actionId: actions.some((item) => item.id === saved.actionId) ? saved.actionId : fallback.actionId,
+                    tense: saved.tense === 'past' ? 'past' : 'present',
+                    customReason: typeof saved.customReason === 'string' ? saved.customReason.slice(0, 40) : '',
+                    customActionPhrase: typeof saved.customActionPhrase === 'string' ? saved.customActionPhrase.slice(0, 40) : '',
+                    customReasonInputValue: typeof saved.customReasonInputValue === 'string' ? saved.customReasonInputValue.slice(0, 40) : '',
+                    customActionInputValue: typeof saved.customActionInputValue === 'string' ? saved.customActionInputValue.slice(0, 40) : ''
+                };
+            } catch (error) {
+                return fallback;
+            }
+        }
+
+        function restoreDraftInputs() {
+            refs.customReasonInput.value = state.customReasonInputValue || state.customReason;
+            refs.customActionInput.value = state.customActionInputValue || state.customActionPhrase;
+        }
+
+        function saveDraft() {
+            try {
+                localStorage.setItem(draftStorageKey, JSON.stringify({
+                    reasonId: state.reasonId,
+                    actionId: state.actionId,
+                    tense: state.tense,
+                    customReason: state.customReason,
+                    customActionPhrase: state.customActionPhrase,
+                    customReasonInputValue: refs.customReasonInput.value,
+                    customActionInputValue: refs.customActionInput.value
+                }));
+            } catch (error) {
+                // 저장이 막혀도 문장 만들기는 계속 사용할 수 있게 둔다.
+            }
+        }
+
         function normalizeKorean(text) {
             return String(text || '')
                 .toLowerCase()
@@ -2010,5 +2084,6 @@
         }
     </script>
     <script src="../shared/site-copyright.js"></script>
+  <script src="../shared/learning-polish.js"></script>
 </body>
 </html>

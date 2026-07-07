@@ -1939,6 +1939,10 @@ function syncUiPanels() {
   ui.journalDrawer.classList.toggle("hidden", !state.uiPanels.journalOpen);
   ui.journalBackdrop.classList.toggle("hidden", !state.uiPanels.journalOpen);
   ui.heroPanel.classList.toggle("is-expanded", state.uiPanels.heroExpanded);
+  ui.heroToggle.setAttribute("aria-expanded", String(state.uiPanels.heroExpanded));
+  ui.storyToggle.setAttribute("aria-expanded", String(state.uiPanels.storyOpen));
+  ui.statsToggle.setAttribute("aria-expanded", String(state.uiPanels.statsOpen));
+  ui.journalToggle.setAttribute("aria-expanded", String(state.uiPanels.journalOpen));
 
   const isPhoneProfile = /^phone/.test(state.device?.id ?? "");
   ui.heroToggle.textContent = state.uiPanels.heroExpanded
@@ -2395,10 +2399,10 @@ function maybeUnlockListening(ids = []) {
 function updateVoiceButton() {
   const isPhoneProfile = /^phone/.test(state.device?.id ?? "");
   if (isPhoneProfile) {
-    ui.voiceToggle.textContent = state.voiceEnabled ? "오디오 켬" : "오디오 끔";
+    ui.voiceToggle.textContent = state.voiceEnabled ? "소리 켬" : "소리 끔";
     return;
   }
-  ui.voiceToggle.textContent = state.voiceEnabled ? "오디오 재생 켜짐" : "오디오 재생 꺼짐";
+  ui.voiceToggle.textContent = state.voiceEnabled ? "소리 켜짐" : "소리 꺼짐";
 }
 
 function resetAudioPlayback(audio) {
@@ -5836,7 +5840,7 @@ function completeTask(zone) {
 
   if (state.completedTasks.size === collocations.length) {
     maybeUnlockMood("peaceful");
-    showToast("하루가 다 익었습니다", "표현들이 퀘스트가 아니라 장면처럼 기억될 때까지 마을을 한 바퀴 돌았습니다.");
+    showToast("하루가 다 익었습니다", "표현을 장면처럼 기억할 수 있게 마을을 한 바퀴 돌았습니다.");
   }
 }
 
@@ -12137,6 +12141,9 @@ function setupInput() {
       });
     }
     updateVoiceButton();
+    if (state.started) {
+      persistGame("소리");
+    }
   });
 }
 

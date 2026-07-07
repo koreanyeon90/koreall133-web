@@ -12,19 +12,19 @@
     <link rel="stylesheet" href="grammar-main.css" />
 
 <style id="sample-link-safety-style">
-  a[] {
+  a[data-sample-disabled="true"] {
     opacity: 0.45 !important;
     cursor: not-allowed !important;
     text-decoration: line-through !important;
   }
 </style>
-
+  <link rel="stylesheet" href="../shared/learning-polish.css" />
 </head>
 <body>
 <nav class="topbar" aria-label="상단 이동">
         <a href="../index.html"><i class="fa-solid fa-house"></i> 메인</a>
         <span>|</span>
-        <a href="#">17과 목록</a>
+        <a href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">17과 목록</a>
         <span>|</span>
         <strong>문법 2 | A-(으)ㄴ/V-는 척하다</strong>
     </nav>
@@ -33,7 +33,7 @@
         <section class="hero">
             <div class="hero-grid">
                 <div>
-                    <p class="eyebrow">Grammar 2</p>
+                    <p class="eyebrow">문법 2</p>
                     <h1>A-(으)ㄴ/V-는 척하다</h1>
                     <p class="lead">실제로는 그렇지 않은데 그런 상태이거나 그런 행동을 하는 것처럼 꾸밀 때 씁니다.</p>
                     <div class="chips">
@@ -41,9 +41,23 @@
                         <span class="chip"><i class="fa-solid fa-eye-slash"></i> 모르는 척하다</span>
                         <span class="chip"><i class="fa-solid fa-face-smile"></i> 괜찮은 척하다</span>
                     </div>
+                    <div class="concept-ladder" aria-label="척하다 표현 흐름">
+                        <div class="concept-step" data-step="1">
+                            <span>실제</span>
+                            <strong>알고 있어요</strong>
+                        </div>
+                        <div class="concept-step" data-step="2">
+                            <span>보이는 행동</span>
+                            <strong>모르는 것처럼 해요</strong>
+                        </div>
+                        <div class="concept-step is-target" data-step="3">
+                            <span>표현</span>
+                            <strong>모르는 척해요</strong>
+                        </div>
+                    </div>
                 </div>
                 <button id="viToggle" class="translation-toggle" type="button" aria-pressed="false">
-                    <i class="fa-solid fa-language"></i> Tiếng Việt OFF
+                    <i class="fa-solid fa-language"></i> 베트남어 도움 닫힘
                 </button>
             </div>
             <div class="tabs">
@@ -55,13 +69,13 @@
         <section id="learnPanel" class="panel">
             <div class="learn-grid">
                 <article class="card">
-                    <p class="eyebrow">Meaning</p>
+                    <p class="eyebrow">뜻</p>
                     <h2>진짜가 아닌데 그런 것처럼</h2>
                     <p><code>척하다</code>는 실제 마음, 상태, 행동과 다르게 보이도록 꾸미는 표현입니다. 일부러 속이는 상황에도 쓰고, 예의를 지키려고 감정을 숨길 때도 씁니다.</p>
                     <div class="vi-text vi-box">Dùng khi giả vờ như có trạng thái/hành động nào đó dù thực tế không phải vậy. Có thể là cố ý che giấu hoặc giả vờ lịch sự.</div>
                 </article>
                 <article class="card">
-                    <p class="eyebrow">Form</p>
+                    <p class="eyebrow">형태</p>
                     <h2>형용사와 동사 모양이 달라요</h2>
                     <ul>
                         <li>A 받침 있음: 좋은 척하다, 괜찮은 척하다</li>
@@ -71,14 +85,14 @@
                     <div class="vi-text vi-box">Tính từ dùng <code>-(으)ㄴ 척하다</code>, động từ dùng <code>-는 척하다</code>.</div>
                 </article>
                 <article class="card">
-                    <p class="eyebrow">Use</p>
+                    <p class="eyebrow">사용</p>
                     <h2>감정 숨기기와 거짓 행동</h2>
                     <p>친구에게 걱정을 끼치고 싶지 않아서 <strong>괜찮은 척하다</strong>, 사실은 알고 있지만 말하고 싶지 않아서 <strong>모르는 척하다</strong>처럼 씁니다.</p>
                     <p>단순히 “그렇게 보이다”가 아니라, 말하는 사람이 의도적으로 그렇게 행동한다는 느낌이 있습니다.</p>
                     <div class="vi-text vi-box">Không chỉ là “trông có vẻ”, mà là người đó cố ý hành động như vậy.</div>
                 </article>
                 <article class="card">
-                    <p class="eyebrow">Examples</p>
+                    <p class="eyebrow">예문</p>
                     <h2>오해와 소문 상황에서</h2>
                     <div class="example-list">
                         <div class="example">소문을 들었지만 모르는 척했어요.</div>
@@ -94,7 +108,7 @@
             <article class="quiz-card" aria-labelledby="quizTitle">
                 <div class="quiz-head">
                     <div>
-                        <p class="eyebrow">Quick Check</p>
+                        <p class="eyebrow">확인 문제</p>
                         <h2 id="quizTitle" class="quiz-title">빠른 확인</h2>
                     </div>
                     <span id="quizCount" class="quiz-count">1 / 4</span>
@@ -113,9 +127,9 @@
         </section>
 
         <nav class="footer-nav" aria-label="문법 이동">
-            <a class="nav-link" href="#"><i class="fa-solid fa-arrow-left"></i> 문법 1</a>
+            <a class="nav-link" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다"><i class="fa-solid fa-arrow-left"></i> 문법 1</a>
             <a class="nav-link" href="grammar2-support-quiz.html"><i class="fa-solid fa-list-check"></i> 보조 퀴즈</a>
-            <a class="nav-link primary" href="#">문법 3 <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="nav-link primary" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">문법 3 <i class="fa-solid fa-arrow-right"></i></a>
         </nav>
     </main>
 
@@ -158,5 +172,6 @@
     </script>
     <script src="grammar-main.js"></script>
     <script src="../shared/site-copyright.js"></script>
+  <script src="../shared/learning-polish.js"></script>
 </body>
 </html>

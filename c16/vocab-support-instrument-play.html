@@ -363,7 +363,7 @@
     text-decoration: line-through !important;
   }
 </style>
-
+  <link rel="stylesheet" href="../shared/learning-polish.css" />
 </head>
 <body data-instrument="piano">
 <nav class="topbar" aria-label="페이지 이동과 소리 설정">
@@ -383,15 +383,15 @@
   </nav>
 
   <main class="stage">
-    <canvas id="instrumentCanvas" aria-label="악기 연주 캔버스"></canvas>
+    <canvas id="instrumentCanvas" aria-label="악기 연주 화면"></canvas>
     <div id="gestureStrip" class="gesture-strip" aria-hidden="true"></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <div class="instrument-rail" role="tablist" aria-label="악기 선택">
-      <button class="instrument-btn" type="button" role="tab" aria-selected="true" data-instrument="piano">피아노</button>
-      <button class="instrument-btn" type="button" role="tab" aria-selected="false" data-instrument="violin">바이올린</button>
-      <button class="instrument-btn" type="button" role="tab" aria-selected="false" data-instrument="trumpet">트럼펫</button>
-      <button class="instrument-btn" type="button" role="tab" aria-selected="false" data-instrument="guitar">기타</button>
-      <button class="instrument-btn" type="button" role="tab" aria-selected="false" data-instrument="drums">드럼</button>
+      <button class="instrument-btn" type="button" role="tab" aria-selected="true" data-instrument="piano" data-verb="치다">피아노</button>
+      <button class="instrument-btn" type="button" role="tab" aria-selected="false" data-instrument="violin" data-verb="켜다">바이올린</button>
+      <button class="instrument-btn" type="button" role="tab" aria-selected="false" data-instrument="trumpet" data-verb="불다">트럼펫</button>
+      <button class="instrument-btn" type="button" role="tab" aria-selected="false" data-instrument="guitar" data-verb="튕기다">기타</button>
+      <button class="instrument-btn" type="button" role="tab" aria-selected="false" data-instrument="drums" data-verb="치다">드럼</button>
     </div>
   </main>
 
@@ -415,31 +415,31 @@
           name: '피아노',
           verb: '치다',
           color: '#d7483f',
-          gestures: ['짧게', '길게', '드래그']
+          gestures: ['짧게', '길게', '끌기']
         },
         violin: {
           name: '바이올린',
           verb: '켜다',
           color: '#6551b4',
-          gestures: ['드래그', '길게', '흔들기']
+          gestures: ['끌기', '길게', '흔들기']
         },
         trumpet: {
           name: '트럼펫',
           verb: '불다',
           color: '#d99b24',
-          gestures: ['길게', '마이크', '드래그']
+          gestures: ['길게', '마이크', '끌기']
         },
         guitar: {
           name: '기타',
           verb: '튕기다',
           color: '#0f8a83',
-          gestures: ['짧게', '드래그', '길게']
+          gestures: ['짧게', '끌기', '길게']
         },
         drums: {
           name: '드럼',
           verb: '치다',
           color: '#238757',
-          gestures: ['짧게', '연타', '길게']
+          gestures: ['짧게', '여러 번', '길게']
         }
       };
 
@@ -475,10 +475,12 @@
         { name: '레', freq: 293.66 },
         { name: '솔', freq: 196.00 }
       ];
+      const activityStorageKey = 'koreall133:c16:vocab-instrument-play:v1';
+      const initialActivityState = loadActivityState();
 
       const state = {
-        activeInstrument: 'piano',
-        textMode: 'verb',
+        activeInstrument: initialActivityState.activeInstrument,
+        textMode: initialActivityState.textMode,
         width: 0,
         height: 0,
         dpr: 1,
@@ -726,6 +728,37 @@
         modeBtn.textContent = isSentence ? '문장' : '동사';
         modeBtn.classList.toggle('is-on', isSentence);
         modeBtn.setAttribute('aria-pressed', String(isSentence));
+        saveActivityState();
+      }
+
+      function loadActivityState() {
+        const fallback = {
+          activeInstrument: 'piano',
+          textMode: 'verb'
+        };
+        try {
+          const saved = JSON.parse(localStorage.getItem(activityStorageKey) || 'null');
+          if (!saved || typeof saved !== 'object') {
+            return fallback;
+          }
+          return {
+            activeInstrument: instruments[saved.activeInstrument] ? saved.activeInstrument : fallback.activeInstrument,
+            textMode: saved.textMode === 'sentence' ? 'sentence' : 'verb'
+          };
+        } catch (error) {
+          return fallback;
+        }
+      }
+
+      function saveActivityState() {
+        try {
+          localStorage.setItem(activityStorageKey, JSON.stringify({
+            activeInstrument: state.activeInstrument,
+            textMode: state.textMode
+          }));
+        } catch (error) {
+          // 저장이 막혀도 악기 활동은 계속 사용할 수 있게 둔다.
+        }
       }
 
       function updateVerb(verb, instrumentName, color, outputText = null) {
@@ -871,6 +904,7 @@
         verbPill.classList.remove('is-active', 'pulse');
         renderGestureStrip();
         setGestureActive(instruments[key].gestures[0], false);
+        saveActivityState();
       }
 
       function ensureAudio() {
@@ -878,7 +912,7 @@
         if (!audio.ctx) {
           const AudioContext = window.AudioContext || window.webkitAudioContext;
           if (!AudioContext) {
-            showToast('이 브라우저에서는 오디오를 사용할 수 없어요.');
+            showToast('이 브라우저에서는 소리를 사용할 수 없어요.');
             return null;
           }
           audio.ctx = new AudioContext();
@@ -1316,8 +1350,8 @@
           return;
         }
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.isSecureContext) {
-          showToast('마이크 대신 길게 터치해서 불어요.');
-          micBtn.textContent = '터치';
+          showToast('마이크 대신 길게 눌러서 불어요.');
+          micBtn.textContent = '누르기';
           return;
         }
         try {
@@ -1345,8 +1379,8 @@
           setInstrument('trumpet');
         } catch (error) {
           audio.micAvailable = false;
-          micBtn.textContent = '터치';
-          showToast('길게 터치해서 불어요.');
+          micBtn.textContent = '누르기';
+          showToast('길게 눌러서 불어요.');
         }
       }
 
@@ -1797,7 +1831,7 @@
         startPianoVoice(pointer.id, key);
         state.pianoPress.set(key.id, { amount: 1, label: key.name, color: key.black ? '#201a17' : '#d7483f' });
         flashVerb('치다', key.x + key.w / 2, key.y - 18, '피아노', instruments.piano.color, false, '피아노를 치다');
-        setGestureActive('드래그');
+        setGestureActive('끌기');
         addEffect({ type: 'spark', x: key.x + key.w / 2, y: key.y + key.h * 0.26, duration: 380, color: '#fff1a8' });
       }
 
@@ -1907,7 +1941,7 @@
           grab.currentY = clamp(pointer.y, grab.anchorY - layout.stringGap * 4.2, grab.anchorY + layout.stringGap * 4.2);
           grab.pull = distance(grab.currentX, grab.currentY, grab.anchorX, grab.anchorY);
           grab.hasPulled = grab.hasPulled || grab.pull > layout.stringGap * 0.38;
-          setGestureActive(grab.hasPulled ? '드래그' : '길게');
+          setGestureActive(grab.hasPulled ? '끌기' : '길게');
           return;
         }
 
@@ -1923,7 +1957,7 @@
             }
           });
           pointer.lastStringIndex = ordered[ordered.length - 1].index;
-          setGestureActive('드래그');
+          setGestureActive('끌기');
         }
       }
 
@@ -1941,7 +1975,7 @@
             playPluck(grab.freq * (1 + bend), velocity);
             state.stringImpulse.set(`g${string.index}`, Math.min(1.7, 0.7 + velocity));
             flashVerb('튕기다', grab.currentX, grab.currentY - 30, '기타', instruments.guitar.color, true);
-            setGestureActive('드래그');
+            setGestureActive('끌기');
             addEffect({ type: 'pluck', x: grab.currentX, y: grab.currentY, duration: 620, color: '#8de7dd' });
           }
         }
@@ -2030,7 +2064,7 @@
         bow.active = false;
         bow.dragOffsetX = pointer.x - bow.x;
         bow.dragOffsetY = pointer.y - bow.y;
-        setGestureActive('드래그');
+        setGestureActive('끌기');
       }
 
       function violinMove(pointer) {
@@ -2049,7 +2083,7 @@
           startViolin(string.freq, 0.05 + clamp(speed / 28, 0, 1) * 0.16);
           state.stringImpulse.set(`v${string.index}`, Math.min(1.2, 0.45 + speed / 16));
           flashVerb('켜다', contact.x, contact.y - 58, '바이올린', instruments.violin.color);
-          setGestureActive(speed > 8 ? '드래그' : '길게');
+          setGestureActive(speed > 8 ? '끌기' : '길게');
           if (speed > 5 && performance.now() - state.violinLastBowAt > 70) {
             state.violinLastBowAt = performance.now();
             addEffect({ type: 'rosin', x: contact.x, y: contact.y, duration: 480, color: '#fff4c7' });
@@ -2100,7 +2134,7 @@
             head.dragOffsetX = pointer.x - head.x;
             head.dragOffsetY = pointer.y - head.y;
             emitTrumpetBreath(head, null, 0.8);
-            setGestureActive('드래그');
+            setGestureActive('끌기');
           }
           return;
         }
@@ -2134,7 +2168,7 @@
             head.dragging = true;
             head.x = clamp(pointer.x - head.dragOffsetX, head.r + 8, state.width - head.r - 8);
             head.y = clamp(pointer.y - head.dragOffsetY, head.r + 8, state.height - head.r - 8);
-            setGestureActive('드래그');
+            setGestureActive('끌기');
             const mouthpiece = state.layout.trumpet?.mouthpiece;
             if (mouthpiece && distance(trumpetMouthPoint(head).x, trumpetMouthPoint(head).y, mouthpiece.x, mouthpiece.y) < head.r * 1.45) {
               pointer.attachedDuringDrag = true;
@@ -2191,12 +2225,12 @@
           if (pointer.instrument === 'drums' && pointer.drumId && held > 420 && now - pointer.rollAt > 135) {
             const drum = (state.layout.drums || []).find((item) => item.id === pointer.drumId);
             pointer.rollAt = now;
-            setGestureActive('연타');
+            setGestureActive('여러 번');
             hitDrumZone(drum, pointer, 0.62);
           }
           if (pointer.instrument === 'guitar' && pointer.guitarGrab && held > 420 && now - pointer.lastAction > 180) {
             pointer.lastAction = now;
-            setGestureActive(pointer.guitarGrab.hasPulled ? '드래그' : '길게');
+            setGestureActive(pointer.guitarGrab.hasPulled ? '끌기' : '길게');
           }
           if (pointer.instrument === 'piano' && pointer.lastKeyId && held > 430) {
             if (!pointer.pianoLongFired) {
@@ -3975,14 +4009,15 @@
       }
 
       resizeCanvas();
-      setTextMode('verb');
-      setInstrument('piano');
+      setTextMode(state.textMode);
+      setInstrument(state.activeInstrument);
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.isSecureContext) {
-        micBtn.textContent = '터치';
+        micBtn.textContent = '누르기';
       }
       requestAnimationFrame(drawFrame);
     })();
   </script>
   <script src="../shared/site-copyright.js"></script>
+  <script src="../shared/learning-polish.js"></script>
 </body>
 </html>

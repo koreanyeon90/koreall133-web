@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>16과 문법 2 보조자료 | 엄두 게이지</title>
+    <title>16과 문법 2 보조자료 | 엄두 정도 보기</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -831,13 +831,13 @@
     <link rel="stylesheet" href="../shared/project-topbar-compact.css" />
 
 <style id="sample-link-safety-style">
-  a[] {
+  a[data-sample-disabled="true"] {
     opacity: 0.45 !important;
     cursor: not-allowed !important;
     text-decoration: line-through !important;
   }
 </style>
-
+  <link rel="stylesheet" href="../shared/learning-polish.css" />
 </head>
 <body>
 <nav class="topbar">
@@ -845,11 +845,11 @@
         <span>|</span>
         <a href="index.html">16과 목록</a>
         <span>|</span>
-        <strong>문법 2 보조자료 | 엄두 게이지</strong>
+        <strong>문법 2 보조자료 | 엄두 정도 보기</strong>
     </nav>
 
     <main class="shell">
-        <section class="activity" aria-label="엄두 게이지 활동">
+        <section class="activity" aria-label="엄두 정도 보기 활동">
             <aside class="deck" id="deck"></aside>
 
             <div class="workspace">
@@ -897,16 +897,16 @@
 
         <nav class="footer" aria-label="문법 이동">
             <a class="btn" href="grammar2.html"><i class="fa-solid fa-arrow-left"></i> 문법 2</a>
-            <a class="btn primary" href="grammar2-speaking-pro.html"><i class="fa-solid fa-microphone-lines"></i> 말하기 PRO</a>
+            <a class="btn primary" href="grammar2-speaking-pro.html"><i class="fa-solid fa-microphone-lines"></i> 말하기 연습</a>
         </nav>
 
         <section class="hero">
             <div>
-                <p class="eyebrow">Grammar 2 Support</p>
-                <h1>엄두 게이지</h1>
+                <p class="eyebrow">문법 2 보조 활동</p>
+                <h1>엄두 정도 보기</h1>
                 <p class="lead">같은 상황이 얼마나 심한지 보고, <strong>할 수 있어요</strong>, <strong>하기 어려워요</strong>, <strong>V-(으)ㄹ 생각도 못 해요</strong>로 바꿔 말해 보세요.</p>
             </div>
-            <div class="hero-meter" aria-label="엄두 게이지 단계">
+            <div class="hero-meter" aria-label="엄두 정도 단계">
                 <div class="meter-chip" data-level="0">
                     <strong>0</strong>
                     <span>할 수 있어요</span>
@@ -1198,12 +1198,14 @@
         ];
 
         const viewStorageKey = 'c16-grammar2-umdu-gauge-view';
+        const stateStorageKey = 'c16-grammar2-umdu-gauge-state-v1';
+        const savedGaugeState = loadGaugeState();
 
         const state = {
-            cardIndex: 0,
-            level: 2,
-            viewMode: localStorage.getItem(viewStorageKey) === 'icon' ? 'icon' : 'image',
-            seen: new Set()
+            cardIndex: savedGaugeState.cardIndex,
+            level: savedGaugeState.level,
+            viewMode: savedGaugeState.viewMode,
+            seen: new Set(savedGaugeState.seen)
         };
 
         const deckEl = document.getElementById('deck');
@@ -1255,6 +1257,7 @@
                     state.cardIndex = Number(button.dataset.card);
                     state.level = 2;
                     render();
+                    saveGaugeState();
                 });
             });
         }
@@ -1347,6 +1350,7 @@
             renderScene(card);
             renderControls(card);
             renderOutput(card);
+            saveGaugeState();
         }
 
         function render() {
@@ -1368,12 +1372,14 @@
             state.cardIndex = (state.cardIndex - 1 + cards.length) % cards.length;
             state.level = 2;
             render();
+            saveGaugeState();
         });
 
         nextBtn.addEventListener('click', () => {
             state.cardIndex = (state.cardIndex + 1) % cards.length;
             state.level = 2;
             render();
+            saveGaugeState();
         });
 
         sourceImageEl.addEventListener('click', (event) => {
@@ -1391,10 +1397,52 @@
                 state.viewMode = nextViewMode;
                 localStorage.setItem(viewStorageKey, nextViewMode);
                 render();
+                saveGaugeState();
             });
         });
 
+        function loadGaugeState() {
+            const fallbackViewMode = localStorage.getItem(viewStorageKey) === 'icon' ? 'icon' : 'image';
+            const fallback = {
+                cardIndex: 0,
+                level: 2,
+                viewMode: fallbackViewMode,
+                seen: []
+            };
+            try {
+                const saved = JSON.parse(localStorage.getItem(stateStorageKey) || 'null');
+                if (!saved || typeof saved !== 'object') {
+                    return fallback;
+                }
+                const cardIndex = Number(saved.cardIndex);
+                const level = Number(saved.level);
+                return {
+                    cardIndex: Number.isInteger(cardIndex) ? Math.max(0, Math.min(cards.length - 1, cardIndex)) : fallback.cardIndex,
+                    level: Number.isInteger(level) ? Math.max(0, Math.min(2, level)) : fallback.level,
+                    viewMode: ['image', 'icon'].includes(saved.viewMode) ? saved.viewMode : fallbackViewMode,
+                    seen: Array.isArray(saved.seen) ? saved.seen.filter((id) => cards.some((card) => card.id === id)) : []
+                };
+            } catch (error) {
+                return fallback;
+            }
+        }
+
+        function saveGaugeState() {
+            try {
+                localStorage.setItem(viewStorageKey, state.viewMode);
+                localStorage.setItem(stateStorageKey, JSON.stringify({
+                    cardIndex: state.cardIndex,
+                    level: state.level,
+                    viewMode: state.viewMode,
+                    seen: [...state.seen]
+                }));
+            } catch (error) {
+                // 저장이 막혀도 활동은 계속 사용할 수 있게 둔다.
+            }
+        }
+
         render();
     </script>
+  <script src="../shared/learning-polish.js"></script>
 </body>
 </html>

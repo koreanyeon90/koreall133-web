@@ -439,13 +439,13 @@
     <link rel="stylesheet" href="../shared/project-topbar-compact.css" />
 
 <style id="sample-link-safety-style">
-  a[] {
+  a[data-sample-disabled="true"] {
     opacity: 0.45 !important;
     cursor: not-allowed !important;
     text-decoration: line-through !important;
   }
 </style>
-
+  <link rel="stylesheet" href="../shared/learning-polish.css" />
 </head>
 <body>
 <nav class="topbar">
@@ -458,16 +458,30 @@
 
     <main class="shell">
         <section class="hero">
-            <p class="eyebrow">Grammar 2</p>
+            <p class="eyebrow">문법 2</p>
             <h1>V-(으)ㄹ 생각도 못 하다</h1>
-            <p class="lead">시간, 돈, 체력, 상황 때문에 어떤 일을 할 엄두조차 못 낼 때 쓰는 표현입니다. 단순히 “안 해요”보다 훨씬 강하게, 현실적으로 여유가 없다는 느낌을 줍니다.</p>
+            <p class="lead">어떤 일을 하고 싶어도 시간, 돈, 체력, 상황 때문에 시작하기 어려울 때 쓰는 표현입니다. 그냥 “안 해요”보다 더 강하게, 할 여유가 없다는 뜻입니다.</p>
             <div class="chips">
                 <span class="chip"><i class="fa-solid fa-ban"></i> 갈 생각도 못 해요</span>
                 <span class="chip"><i class="fa-solid fa-wallet"></i> 배울 생각도 못 해요</span>
                 <span class="chip"><i class="fa-solid fa-battery-quarter"></i> 할 생각도 못 했어요</span>
                 <button class="translation-toggle" type="button" data-vi-toggle aria-pressed="false">
-                    <i class="fa-solid fa-language"></i> Tiếng Việt
+                    <i class="fa-solid fa-language"></i> 베트남어 도움 닫힘
                 </button>
+            </div>
+            <div class="concept-ladder" aria-label="문장 만드는 흐름">
+                <div class="concept-step" data-step="1">
+                    <span>이유</span>
+                    <strong>시간이 없어서</strong>
+                </div>
+                <div class="concept-step" data-step="2">
+                    <span>행동</span>
+                    <strong>여행 갈</strong>
+                </div>
+                <div class="concept-step is-target" data-step="3">
+                    <span>표현</span>
+                    <strong>생각도 못 해요</strong>
+                </div>
             </div>
             <div class="vi-panel" data-vi-panel hidden>
                 <p><strong>Giải thích ngắn:</strong> Dùng <code>V-(으)ㄹ 생각도 못 하다</code> khi có lý do thực tế như thời gian, tiền, sức khỏe hoặc tình huống, nên không thể bắt đầu làm việc đó.</p>
@@ -480,7 +494,7 @@
 
         <section class="section grid">
             <article class="card">
-                <p class="eyebrow">Meaning</p>
+                <p class="eyebrow">뜻</p>
                 <h2>엄두가 안 나요</h2>
                 <p>하고 싶은 마음이 있어도 현실적인 이유 때문에 시작조차 못 하는 상황에 어울립니다.</p>
                 <div class="sentence">요즘 너무 바빠서 캠핑 갈 생각도 못 해요.</div>
@@ -489,7 +503,7 @@
                 </div>
             </article>
             <article class="card">
-                <p class="eyebrow">Form</p>
+                <p class="eyebrow">형태</p>
                 <h2>V + (으)ㄹ 생각도 못 하다</h2>
                 <p>받침이 없으면 <code>갈</code>, 받침이 있으면 <code>먹을</code>처럼 만들어 뒤에 붙입니다.</p>
                 <div class="sentence">가다 → 갈 생각도 못 해요<br />먹다 → 먹을 생각도 못 해요</div>
@@ -498,7 +512,7 @@
                 </div>
             </article>
             <article class="card">
-                <p class="eyebrow">Tone</p>
+                <p class="eyebrow">느낌</p>
                 <h2>강한 불가능</h2>
                 <p>“안 해요”가 선택에 가깝다면, 이 표현은 여유가 전혀 없어서 못 한다는 쪽에 가깝습니다.</p>
                 <div class="sentence">피곤해서 운동할 생각도 못 했어요.</div>
@@ -509,7 +523,7 @@
         </section>
 
         <section class="section card">
-            <p class="eyebrow">Examples</p>
+            <p class="eyebrow">예문</p>
             <h2>이유를 앞에 두면 자연스러워요</h2>
             <div class="vi-panel" data-vi-panel hidden>
                 <p>Câu thường bắt đầu bằng lý do. Sau đó dùng động từ ở dạng <code>-(으)ㄹ</code> và mẫu tiếng Hàn. Đừng dịch các câu mẫu; hãy đọc như câu tiếng Hàn.</p>
@@ -537,7 +551,7 @@
         <section class="quiz-card" aria-labelledby="quizTitle">
             <div class="quiz-head">
                 <div>
-                    <p class="eyebrow">Quick Check</p>
+                    <p class="eyebrow">확인 문제</p>
                     <h2 id="quizTitle">문장 감각 확인</h2>
                 </div>
                 <span id="count" class="quiz-count">1 / 4</span>
@@ -552,7 +566,7 @@
         </section>
 
         <section class="section card">
-            <p class="eyebrow">Compare</p>
+            <p class="eyebrow">비교</p>
             <h2>문법 3과 말맛이 달라요</h2>
             <p><code>가 볼 만해요</code>는 추천이고, <code>갈 생각도 못 해요</code>는 여유가 전혀 없다는 뜻입니다.</p>
             <div class="vi-panel" data-vi-panel hidden>
@@ -560,16 +574,16 @@
             </div>
             <div class="sentence">이번 주말에는 가 볼 만해요. / 이번 주말에는 갈 생각도 못 해요.</div>
             <div class="actions">
-                <a class="btn primary" href="grammar2-umdu-gauge.html"><i class="fa-solid fa-gauge-high"></i> 엄두 게이지</a>
-                <a class="btn primary" href="grammar2-card-builder-pro.html"><i class="fa-solid fa-layer-group"></i> 카드 문장 빌더 PRO</a>
-                <a class="btn primary" href="grammar2-speaking-pro.html"><i class="fa-solid fa-microphone-lines"></i> 문법 2 말하기 PRO</a>
-                <a class="btn" href="#">문법 3 보기</a>
+                <a class="btn primary" href="grammar2-umdu-gauge.html"><i class="fa-solid fa-gauge-high"></i> 엄두 정도 보기</a>
+                <a class="btn primary" href="grammar2-card-builder-pro.html"><i class="fa-solid fa-layer-group"></i> 카드로 문장 만들기</a>
+                <a class="btn primary" href="grammar2-speaking-pro.html"><i class="fa-solid fa-microphone-lines"></i> 문법 2 말하기 연습</a>
+                <a class="btn" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">문법 3 보기</a>
             </div>
         </section>
 
         <nav class="footer" aria-label="문법 이동">
-            <a class="btn" href="#"><i class="fa-solid fa-arrow-left"></i> 문법 1</a>
-            <a class="btn primary" href="#">문법 3 <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다"><i class="fa-solid fa-arrow-left"></i> 문법 1</a>
+            <a class="btn primary" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다">문법 3 <i class="fa-solid fa-arrow-right"></i></a>
         </nav>
     </main>
 
@@ -609,17 +623,64 @@
         const resetBtn = document.getElementById('resetBtn');
         const translationToggle = document.querySelector('[data-vi-toggle]');
         const translationPanels = Array.from(document.querySelectorAll('[data-vi-panel]'));
+        const storageKey = 'koreall133:c16:grammar2:quiz';
 
-        const state = { index: 0, score: 0, answered: false };
+        function loadProgress() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+                if (!saved || typeof saved !== 'object') return null;
+                return {
+                    index: Math.min(Math.max(Number(saved.index) || 0, 0), quiz.length - 1),
+                    score: Math.min(Math.max(Number(saved.score) || 0, 0), quiz.length),
+                    complete: saved.complete === true
+                };
+            } catch (error) {
+                return null;
+            }
+        }
+
+        const savedProgress = loadProgress();
+        const state = {
+            index: savedProgress ? savedProgress.index : 0,
+            score: savedProgress ? savedProgress.score : 0,
+            answered: false,
+            complete: savedProgress ? savedProgress.complete : false
+        };
+
+        function saveProgress() {
+            try {
+                localStorage.setItem(storageKey, JSON.stringify({
+                    index: state.index,
+                    score: state.score,
+                    complete: state.complete
+                }));
+            } catch (error) {
+                // 저장이 막혀도 문제 풀이는 계속할 수 있어야 합니다.
+            }
+        }
+
+        function clearProgress() {
+            try {
+                localStorage.removeItem(storageKey);
+            } catch (error) {
+                // 저장소를 지우지 못해도 화면은 초기화합니다.
+            }
+        }
 
         function setTranslationVisible(isVisible) {
             translationToggle.setAttribute('aria-pressed', String(isVisible));
+            translationToggle.innerHTML = '<i class="fa-solid fa-language"></i> ' + (isVisible ? '베트남어 도움 열림' : '베트남어 도움 닫힘');
             translationPanels.forEach(function (panel) {
                 panel.hidden = !isVisible;
             });
         }
 
         function render() {
+            if (state.complete) {
+                summary();
+                return;
+            }
+
             const item = quiz[state.index];
             state.answered = false;
             promptEl.textContent = item.prompt;
@@ -652,6 +713,8 @@
         }
 
         function summary() {
+            state.complete = true;
+            saveProgress();
             promptEl.textContent = '완료: ' + state.score + ' / ' + quiz.length;
             choicesEl.innerHTML = '<div class="sentence">이 표현은 “하고 싶어도 현실적으로 시작조차 못 한다”는 느낌을 잡으면 됩니다.</div>';
             feedbackEl.className = 'feedback';
@@ -666,12 +729,16 @@
                 return;
             }
             state.index += 1;
+            state.complete = false;
+            saveProgress();
             render();
         });
 
         resetBtn.addEventListener('click', function () {
             state.index = 0;
             state.score = 0;
+            state.complete = false;
+            clearProgress();
             render();
         });
 
@@ -682,5 +749,6 @@
         render();
     </script>
     <script src="../shared/site-copyright.js"></script>
+  <script src="../shared/learning-polish.js"></script>
 </body>
 </html>

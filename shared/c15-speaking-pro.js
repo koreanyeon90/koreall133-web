@@ -11,7 +11,9 @@
         navigator.mediaDevices.getUserMedia &&
         window.MediaRecorder
     );
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const storageKey = config.storageKey || 'c15-speaking-pro-v1';
+    const sessionStorageKey = config.sessionStorageKey || storageKey + ':session:v1';
 
     const refs = {
         pageEyebrow: document.getElementById('pageEyebrow'),
@@ -66,6 +68,7 @@
         renderHero();
         bindStaticEvents();
         renderWarnings();
+        restoreSessionProgress();
         render();
         window.addEventListener('beforeunload', cleanupAll);
     }
@@ -205,7 +208,7 @@
             '  </details>',
             '  <div class="grid gap-3 mt-4">',
             '    <div id="listenActionArea" class="grid grid-cols-2 gap-2">',
-            '      <button id="listenBtn" class="sp-btn sp-btn-soft" type="button">모범답안 듣기</button>',
+            '      <button id="listenBtn" class="sp-btn sp-btn-soft" type="button">모범 답안 듣기</button>',
             '      <button id="slowBtn" class="sp-btn sp-btn-warm" type="button">천천히 듣기</button>',
             '    </div>',
             '    <div id="statusBox" class="sp-status-box">',
@@ -269,7 +272,7 @@
             '  </div>',
             '  <div class="sp-activity-grid grid gap-2 mt-3">',
             '    <div id="listenActionArea" class="grid grid-cols-2 gap-2">',
-            '      <button id="listenBtn" class="sp-btn sp-btn-soft" type="button">모범답안 듣기</button>',
+            '      <button id="listenBtn" class="sp-btn sp-btn-soft" type="button">모범 답안 듣기</button>',
             '      <button id="slowBtn" class="sp-btn sp-btn-warm" type="button">천천히 듣기</button>',
             '    </div>',
             '    <div id="recordArea" class="sp-record-area">',
@@ -593,6 +596,7 @@
         state.sessionScores.push(best.score);
         state.sessionLog.push(entry);
         persistHistory(entry);
+        saveSessionProgress();
         renderAttemptResult(entry);
         updateStatus(best.feedback, false);
     }
@@ -658,7 +662,7 @@
         refs.resAvg.textContent = attempts ? avg + '점' : '-';
 
         if (!state.sessionLog.length) {
-            refs.logArea.innerHTML = '<div class="sp-log-item"><p class="text-sm text-slate-500 m-0 safe">이번 세션에서는 아직 저장된 말하기 기록이 없습니다. 듣기와 따라 말하기만 해도 괜찮아요.</p></div>';
+            refs.logArea.innerHTML = '<div class="sp-log-item"><p class="text-sm text-slate-500 m-0 safe">이번 연습에서는 아직 저장된 말하기 기록이 없습니다. 듣기와 따라 말하기만 해도 괜찮아요.</p></div>';
             return;
         }
 
@@ -683,6 +687,7 @@
             stopRecording();
         }
         state.idx += 1;
+        saveSessionProgress();
         render();
     }
 
@@ -714,6 +719,7 @@
         state.idx = 0;
         state.sessionScores = [];
         state.sessionLog = [];
+        clearSessionProgress();
         render();
     }
 
@@ -967,7 +973,7 @@
 
             window.scrollTo({
                 top: Math.max(0, top),
-                behavior: 'smooth'
+                behavior: reduceMotion ? 'auto' : 'smooth'
             });
         }, 40);
     }
@@ -975,6 +981,81 @@
     function isResultVisible() {
         const resultWrap = document.getElementById('resultWrap');
         return !!(resultWrap && !resultWrap.classList.contains('hidden') && resultWrap.innerHTML.trim());
+    }
+
+    function restoreSessionProgress() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(sessionStorageKey) || 'null');
+            if (!saved) {
+                return;
+            }
+
+            state.idx = clampNumber(saved.idx, 0, config.items.length, 0);
+            state.sessionScores = Array.isArray(saved.sessionScores)
+                ? saved.sessionScores
+                    .map(function (score) {
+                        return clampNumber(score, 0, 100, null);
+                    })
+                    .filter(function (score) {
+                        return score !== null;
+                    })
+                    .slice(-config.items.length)
+                : [];
+            state.sessionLog = Array.isArray(saved.sessionLog)
+                ? saved.sessionLog
+                    .map(normalizeSessionEntry)
+                    .filter(Boolean)
+                    .slice(-config.items.length)
+                : [];
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    function saveSessionProgress() {
+        try {
+            localStorage.setItem(sessionStorageKey, JSON.stringify({
+                idx: state.idx,
+                sessionScores: state.sessionScores.slice(-config.items.length),
+                sessionLog: state.sessionLog.slice(-config.items.length)
+            }));
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    function clearSessionProgress() {
+        try {
+            localStorage.removeItem(sessionStorageKey);
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    function normalizeSessionEntry(entry) {
+        if (!entry || typeof entry !== 'object') {
+            return null;
+        }
+        return {
+            id: String(entry.id || ''),
+            scene: String(entry.scene || ''),
+            spoken: String(entry.spoken || ''),
+            score: clampNumber(entry.score, 0, 100, 0),
+            accuracy: clampNumber(entry.accuracy, 0, 100, 0),
+            completeness: clampNumber(entry.completeness, 0, 100, 0),
+            feedback: String(entry.feedback || ''),
+            target: String(entry.target || ''),
+            comparedTarget: String(entry.comparedTarget || ''),
+            targetHtml: String(entry.targetHtml || ''),
+            spokenHtml: String(entry.spokenHtml || ''),
+            createdAt: String(entry.createdAt || '')
+        };
+    }
+
+    function clampNumber(value, min, max, fallback) {
+        return Number.isFinite(value)
+            ? Math.min(Math.max(value, min), max)
+            : fallback;
     }
 
     function persistHistory(entry) {

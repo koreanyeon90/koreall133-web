@@ -294,16 +294,72 @@
         board: document.getElementById("board")
     };
 
+    const storageKey = "koreall133:c14:grammar4-gradual-change:v1";
+
+    function createInitialStages() {
+        return Object.fromEntries(CARDS.map((card) => [card.id, 0]));
+    }
+
+    function createInitialChoices() {
+        return Object.fromEntries(CARDS.map((card) => [card.id, 0]));
+    }
+
     const state = {
-        stages: Object.fromEntries(CARDS.map((card) => [card.id, 0])),
-        resultChoices: Object.fromEntries(CARDS.map((card) => [card.id, 0])),
+        stages: createInitialStages(),
+        resultChoices: createInitialChoices(),
         activeBursts: new Set()
     };
+
+    restoreProgress();
 
     refs.pulseAllBtn.addEventListener("click", advanceAllCards);
     refs.resetAllBtn.addEventListener("click", resetAllCards);
 
     render();
+
+    function restoreProgress() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+            if (!saved || typeof saved !== "object") {
+                return;
+            }
+
+            CARDS.forEach((card) => {
+                const savedStage = Number(saved.stages && saved.stages[card.id]);
+                if (Number.isFinite(savedStage)) {
+                    state.stages[card.id] = Math.max(0, Math.min(99, Math.round(savedStage)));
+                }
+
+                const savedChoice = Number(saved.resultChoices && saved.resultChoices[card.id]);
+                if (Number.isFinite(savedChoice)) {
+                    const optionCount = Math.max(1, Array.isArray(card.resultOptions) ? card.resultOptions.length : 1);
+                    state.resultChoices[card.id] = Math.max(0, Math.round(savedChoice)) % optionCount;
+                }
+            });
+        } catch (error) {
+            // 저장값을 읽을 수 없어도 활동은 처음 상태로 계속합니다.
+        }
+    }
+
+    function hasProgress() {
+        return CARDS.some((card) => state.stages[card.id] > 0 || state.resultChoices[card.id] > 0);
+    }
+
+    function saveProgress() {
+        try {
+            if (!hasProgress()) {
+                localStorage.removeItem(storageKey);
+                return;
+            }
+
+            localStorage.setItem(storageKey, JSON.stringify({
+                stages: state.stages,
+                resultChoices: state.resultChoices
+            }));
+        } catch (error) {
+            // 저장이 막혀도 변화 활동은 계속할 수 있어야 합니다.
+        }
+    }
 
     function render() {
         refs.board.innerHTML = CARDS.map(renderCard).join("");
@@ -647,6 +703,7 @@
         }
         state.stages[cardId] += 1;
         state.activeBursts = new Set([cardId]);
+        saveProgress();
         render();
     }
 
@@ -656,6 +713,7 @@
         }
         state.stages[cardId] = 0;
         state.activeBursts.clear();
+        saveProgress();
         render();
     }
 
@@ -667,6 +725,7 @@
 
         state.resultChoices[cardId] = (state.resultChoices[cardId] + 1) % card.resultOptions.length;
         state.activeBursts.clear();
+        saveProgress();
         render();
     }
 
@@ -675,14 +734,15 @@
         CARDS.forEach((card) => {
             state.stages[card.id] += 1;
         });
+        saveProgress();
         render();
     }
 
     function resetAllCards() {
         state.activeBursts.clear();
-        CARDS.forEach((card) => {
-            state.stages[card.id] = 0;
-        });
+        state.stages = createInitialStages();
+        state.resultChoices = createInitialChoices();
+        saveProgress();
         render();
     }
 

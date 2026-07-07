@@ -7,6 +7,9 @@
         return;
     }
 
+    const storageKey = config.storageKey
+        || "koreall133:" + location.pathname + ":grammar-support-quiz:v1";
+
     const els = {
         stageNav: document.getElementById("stageNav"),
         stageList: document.getElementById("stageList"),
@@ -28,10 +31,11 @@
         resultCard: document.getElementById("resultCard")
     };
 
-    const state = {
+    const state = loadQuizState() || {
         stageIndex: 0,
         questionIndex: 0,
         unlockedStage: 0,
+        showResult: false,
         selectedAnswers: config.stages.map(function (stage) {
             return stage.questions.map(function () {
                 return null;
@@ -78,6 +82,70 @@
         }, 0);
     }
 
+    function loadQuizState() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+            if (!saved || !Array.isArray(saved.selectedAnswers)) {
+                return null;
+            }
+
+            const selectedAnswers = config.stages.map(function (stage, stageIndex) {
+                const savedStage = Array.isArray(saved.selectedAnswers[stageIndex])
+                    ? saved.selectedAnswers[stageIndex]
+                    : [];
+                return stage.questions.map(function (question, questionIndex) {
+                    const answer = savedStage[questionIndex];
+                    return Number.isInteger(answer) && answer >= 0 && answer < question.choices.length
+                        ? answer
+                        : null;
+                });
+            });
+
+            const stageIndex = clampNumber(saved.stageIndex, 0, config.stages.length - 1, 0);
+            const questionIndex = clampNumber(saved.questionIndex, 0, config.stages[stageIndex].questions.length - 1, 0);
+            const unlockedStage = clampNumber(saved.unlockedStage, 0, config.stages.length - 1, 0);
+
+            return {
+                stageIndex: stageIndex,
+                questionIndex: questionIndex,
+                unlockedStage: Math.max(unlockedStage, stageIndex),
+                showResult: saved.showResult === true,
+                selectedAnswers: selectedAnswers
+            };
+        } catch (error) {
+            console.error(error);
+            return null;
+        }
+    }
+
+    function saveQuizState() {
+        try {
+            localStorage.setItem(storageKey, JSON.stringify({
+                stageIndex: state.stageIndex,
+                questionIndex: state.questionIndex,
+                unlockedStage: state.unlockedStage,
+                showResult: state.showResult,
+                selectedAnswers: state.selectedAnswers
+            }));
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    function clearQuizState() {
+        try {
+            localStorage.removeItem(storageKey);
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    function clampNumber(value, min, max, fallback) {
+        return Number.isInteger(value)
+            ? Math.min(Math.max(value, min), max)
+            : fallback;
+    }
+
     function renderStageNav() {
         els.stageNav.innerHTML = "";
 
@@ -92,6 +160,8 @@
                 state.questionIndex = getStageAnsweredCount(index) < stage.questions.length
                     ? getStageAnsweredCount(index)
                     : 0;
+                state.showResult = false;
+                saveQuizState();
                 renderQuestion();
             });
             els.stageNav.appendChild(button);
@@ -216,6 +286,8 @@
 
     function chooseAnswer(choiceIndex) {
         state.selectedAnswers[state.stageIndex][state.questionIndex] = choiceIndex;
+        state.showResult = false;
+        saveQuizState();
         renderQuestion();
     }
 
@@ -226,6 +298,8 @@
 
         if (!isLastQuestion) {
             state.questionIndex += 1;
+            state.showResult = false;
+            saveQuizState();
             renderQuestion();
             return;
         }
@@ -234,10 +308,14 @@
             state.stageIndex += 1;
             state.unlockedStage = Math.max(state.unlockedStage, state.stageIndex);
             state.questionIndex = 0;
+            state.showResult = false;
+            saveQuizState();
             renderQuestion();
             return;
         }
 
+        state.showResult = true;
+        saveQuizState();
         renderFinalResult();
     }
 
@@ -246,6 +324,8 @@
             return null;
         });
         state.questionIndex = 0;
+        state.showResult = false;
+        saveQuizState();
         renderQuestion();
     }
 
@@ -253,12 +333,14 @@
         state.stageIndex = 0;
         state.questionIndex = 0;
         state.unlockedStage = 0;
+        state.showResult = false;
         state.selectedAnswers = config.stages.map(function (stage) {
             return stage.questions.map(function () {
                 return null;
             });
         });
         window.C17_GRAMMAR_SUPPORT_APP.state = state;
+        clearQuizState();
         renderQuestion();
     }
 
@@ -289,5 +371,9 @@
     els.nextBtn.addEventListener("click", goNext);
     els.resetBtn.addEventListener("click", resetCurrentStage);
 
-    renderQuestion();
+    if (state.showResult) {
+        renderFinalResult();
+    } else {
+        renderQuestion();
+    }
 })();

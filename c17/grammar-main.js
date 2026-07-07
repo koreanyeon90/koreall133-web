@@ -23,18 +23,57 @@
     const nextBtn = document.getElementById("nextBtn");
     const resetBtn = document.getElementById("resetBtn");
     const resultCard = document.getElementById("resultCard");
+    const storageKey = "koreall133:c17:" + window.location.pathname.replace(/[^a-zA-Z0-9가-힣]+/g, ":") + ":quiz";
 
+    function loadProgress() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+            if (!saved || typeof saved !== "object") return null;
+            return {
+                index: Math.min(Math.max(Number(saved.index) || 0, 0), config.quiz.length - 1),
+                score: Math.min(Math.max(Number(saved.score) || 0, 0), config.quiz.length),
+                started: saved.started === true,
+                complete: saved.complete === true
+            };
+        } catch (error) {
+            return null;
+        }
+    }
+
+    const savedProgress = loadProgress();
     const state = {
-        index: 0,
-        score: 0,
+        index: savedProgress ? savedProgress.index : 0,
+        score: savedProgress ? savedProgress.score : 0,
         answered: false,
-        started: false
+        started: savedProgress ? savedProgress.started : false,
+        complete: savedProgress ? savedProgress.complete : false
     };
+
+    function saveProgress() {
+        try {
+            localStorage.setItem(storageKey, JSON.stringify({
+                index: state.index,
+                score: state.score,
+                started: state.started,
+                complete: state.complete
+            }));
+        } catch (error) {
+            // 저장이 막혀도 학습 활동은 계속 진행합니다.
+        }
+    }
+
+    function clearProgress() {
+        try {
+            localStorage.removeItem(storageKey);
+        } catch (error) {
+            // 저장소를 지우지 못해도 화면은 초기화합니다.
+        }
+    }
 
     function setTranslationVisible(isVisible) {
         page.classList.toggle("vi-on", isVisible);
         viToggle.setAttribute("aria-pressed", String(isVisible));
-        viToggle.innerHTML = '<i class="fa-solid fa-language"></i> ' + (isVisible ? "Tiếng Việt ON" : "Tiếng Việt OFF");
+        viToggle.innerHTML = '<i class="fa-solid fa-language"></i> ' + (isVisible ? "베트남어 도움 열림" : "베트남어 도움 닫힘");
     }
 
     function showTab(name) {
@@ -44,8 +83,15 @@
         tabLearn.classList.toggle("active", isLearn);
         tabPractice.classList.toggle("active", !isLearn);
 
-        if (!isLearn && !state.started) {
-            state.started = true;
+        if (!isLearn) {
+            if (!state.started) {
+                state.started = true;
+                saveProgress();
+            }
+            if (state.complete) {
+                renderSummary();
+                return;
+            }
             renderQuestion();
         }
     }
@@ -61,6 +107,7 @@
     }
 
     function renderQuestion() {
+        state.complete = false;
         const item = config.quiz[state.index];
         state.answered = false;
 
@@ -123,6 +170,9 @@
     }
 
     function renderSummary() {
+        state.started = true;
+        state.complete = true;
+        saveProgress();
         const percent = Math.round((state.score / config.quiz.length) * 100);
         quizCount.textContent = "완료";
         progressBar.style.width = "100%";
@@ -155,6 +205,8 @@
             return;
         }
         state.index += 1;
+        state.complete = false;
+        saveProgress();
         renderQuestion();
     });
 
@@ -162,8 +214,13 @@
         state.index = 0;
         state.score = 0;
         state.started = true;
+        state.complete = false;
+        clearProgress();
         renderQuestion();
     });
 
     setTranslationVisible(false);
+    if (state.started) {
+        showTab("practice");
+    }
 })();

@@ -368,14 +368,24 @@ body.speaking-pro-page {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 6px;
     width: 100%;
     min-height: 42px;
-    padding: 0 12px;
+    padding: 0 10px;
     border-radius: 14px;
     font-size: 13px;
     font-weight: 900;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
     transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.sp-btn:not(.sp-record-button) {
+    overflow: hidden;
+}
+
+.sp-btn i {
+    flex-shrink: 0;
 }
 
 .sp-btn:hover:not(:disabled) {
@@ -431,6 +441,8 @@ body.speaking-pro-page {
     position: relative;
     width: 76px;
     height: 76px;
+    padding: 0;
+    overflow: hidden;
     flex-shrink: 0;
     border-radius: 999px;
     color: #ffffff;
@@ -476,10 +488,12 @@ body.speaking-pro-page {
 
 @keyframes spGuideButton {
     0%, 100% {
-        transform: translateY(0);
+        filter: brightness(1);
+        opacity: 1;
     }
     50% {
-        transform: translateY(-4px);
+        filter: brightness(1.05);
+        opacity: 0.92;
     }
 }
 
@@ -739,6 +753,18 @@ body.speaking-pro-page {
     box-shadow: 0 10px 22px rgba(234, 88, 12, 0.22);
     pointer-events: none;
     animation: spGuideButton 0.95s ease-in-out infinite;
+}
+
+.sp-btn.sp-guided::before {
+    inset: 6px;
+}
+
+.sp-btn.sp-guided-action::after {
+    top: 7px;
+    right: 12px;
+    width: 14px;
+    height: 14px;
+    box-shadow: 0 5px 12px rgba(234, 88, 12, 0.2);
 }
 
 @keyframes spWaveSweep {

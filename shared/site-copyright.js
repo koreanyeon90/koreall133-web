@@ -52,7 +52,7 @@
     footer.id = FOOTER_ID;
     footer.innerHTML = `
       <div class="site-copyright-inner">
-        <p>See the repository README and LICENSE for project notice details.</p>
+        <p>저장소 안내와 라이선스 정보는 README와 LICENSE에서 확인하세요.</p>
       </div>
     `;
     document.body.appendChild(footer);

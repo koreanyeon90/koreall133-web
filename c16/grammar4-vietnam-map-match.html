@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>16과 문법 4 보조자료 | 베트남 지도 태그 매칭</title>
+    <title>16과 문법 4 보조자료 | 베트남 지도 이유 맞추기</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -601,13 +601,13 @@
     <link rel="stylesheet" href="../shared/project-topbar-compact.css" />
 
 <style id="sample-link-safety-style">
-  a[] {
+  a[data-sample-disabled="true"] {
     opacity: 0.45 !important;
     cursor: not-allowed !important;
     text-decoration: line-through !important;
   }
 </style>
-
+  <link rel="stylesheet" href="../shared/learning-polish.css" />
 </head>
 <body>
 <nav class="topbar">
@@ -615,7 +615,7 @@
         <span>|</span>
         <a href="index.html">16과 목록</a>
         <span>|</span>
-        <strong>문법 4 보조자료 | 베트남 지도 태그 매칭</strong>
+        <strong>문법 4 보조자료 | 베트남 지도 이유 맞추기</strong>
     </nav>
 
     <main class="shell">
@@ -636,7 +636,7 @@
 
         <nav class="region-bar" id="regionBar" aria-label="베트남 지역 필터"></nav>
 
-        <section class="layout" aria-label="베트남 지도 기반 명성 태그 매칭">
+        <section class="layout" aria-label="베트남 지도로 유명한 이유 맞추기">
             <section class="map-panel panel">
                 <div class="panel-title">
                     <span><i class="fa-solid fa-map-location-dot"></i> 지도 핀</span>
@@ -669,7 +669,7 @@
 
                 <section class="map-panel panel">
                     <div class="panel-title">
-                        <span><i class="fa-solid fa-star"></i> 추천 태그</span>
+                        <span><i class="fa-solid fa-star"></i> 추천 이유</span>
                         <span id="tagCount"></span>
                     </div>
                     <div class="tag-grid" id="tagGrid"></div>
@@ -687,8 +687,8 @@
 
         <nav class="footer" aria-label="문법 이동">
             <a class="btn" href="grammar4.html"><i class="fa-solid fa-arrow-left"></i> 문법 4</a>
-            <a class="btn" href="#"><i class="fa-solid fa-table-cells-large"></i> 카드 버전</a>
-            <a class="btn primary" href="#"><i class="fa-solid fa-microphone-lines"></i> 말하기 PRO</a>
+            <a class="btn" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다"><i class="fa-solid fa-table-cells-large"></i> 카드 보기</a>
+            <a class="btn primary" href="#" data-sample-disabled="true" title="샘플 묶음에는 포함하지 않은 페이지입니다"><i class="fa-solid fa-microphone-lines"></i> 말하기 연습</a>
         </nav>
     </main>
 
@@ -1435,11 +1435,15 @@
             });
         });
 
+        const mapStateStorageKey = 'koreall133:c16:grammar4-vietnam-map-match:v1';
+        const zoomSteps = [1, 1.35, 1.7, 2.15, 2.6];
+        const initialMapState = loadMapState();
+
         const state = {
-            region: 'north',
-            targetId: 'hanoi',
-            tagId: 'oldQuarter',
-            zoomIndex: 0
+            region: initialMapState.region,
+            targetId: initialMapState.targetId,
+            tagId: initialMapState.tagId,
+            zoomIndex: initialMapState.zoomIndex
         };
 
         const regionBar = document.getElementById('regionBar');
@@ -1464,7 +1468,6 @@
         const zoomInBtn = document.getElementById('zoomInBtn');
         const zoomResetBtn = document.getElementById('zoomResetBtn');
         const zoomLevel = document.getElementById('zoomLevel');
-        const zoomSteps = [1, 1.35, 1.7, 2.15, 2.6];
 
         function hasBatchim(text) {
             const code = text.charCodeAt(text.length - 1);
@@ -1497,6 +1500,45 @@
 
         function getTarget() {
             return targets.find((target) => target.id === state.targetId);
+        }
+
+        function loadMapState() {
+            const fallback = {
+                region: 'north',
+                targetId: 'hanoi',
+                tagId: 'oldQuarter',
+                zoomIndex: 0
+            };
+            try {
+                const saved = JSON.parse(localStorage.getItem(mapStateStorageKey) || 'null');
+                if (!saved || typeof saved !== 'object') {
+                    return fallback;
+                }
+                const target = targets.find((item) => item.id === saved.targetId) || targets.find((item) => item.id === fallback.targetId);
+                const region = regions.some((item) => item.id === saved.region) ? saved.region : target.region;
+                const tagId = target.tags.includes(saved.tagId) ? saved.tagId : target.tags[0];
+                return {
+                    region,
+                    targetId: target.id,
+                    tagId,
+                    zoomIndex: Math.max(0, Math.min(zoomSteps.length - 1, Number(saved.zoomIndex) || 0))
+                };
+            } catch (error) {
+                return fallback;
+            }
+        }
+
+        function saveMapState() {
+            try {
+                localStorage.setItem(mapStateStorageKey, JSON.stringify({
+                    region: state.region,
+                    targetId: state.targetId,
+                    tagId: state.tagId,
+                    zoomIndex: state.zoomIndex
+                }));
+            } catch (error) {
+                // 저장이 막혀도 지도 활동은 계속 사용할 수 있게 둔다.
+            }
         }
 
         function filteredTargets() {
@@ -1574,6 +1616,7 @@
         function setZoomIndex(index) {
             state.zoomIndex = clamp(index, 0, zoomSteps.length - 1);
             updateMapTransform();
+            saveMapState();
         }
 
         function renderRegions() {
@@ -1592,6 +1635,7 @@
                         state.tagId = list[0].tags[0];
                     }
                     render();
+                    saveMapState();
                 });
             });
         }
@@ -1616,6 +1660,7 @@
                     state.region = target.region;
                     state.tagId = target.tags[0];
                     render();
+                    saveMapState();
                 });
             });
 
@@ -1638,6 +1683,7 @@
                 button.addEventListener('click', () => {
                     state.tagId = button.dataset.tag;
                     render();
+                    saveMapState();
                 });
             });
 
@@ -1664,6 +1710,7 @@
                     state.region = next.region;
                     state.tagId = next.tags[0];
                     render();
+                    saveMapState();
                 });
             });
 
@@ -1715,5 +1762,6 @@
         render();
     </script>
     <script src="../shared/site-copyright.js"></script>
+  <script src="../shared/learning-polish.js"></script>
 </body>
 </html>

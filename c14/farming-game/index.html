@@ -34,27 +34,28 @@
         color: #94a3b8;
       }
     </style>
+  <link rel="stylesheet" href="../../shared/learning-polish.css" />
 </head>
   <body>
     <nav class="top-nav" aria-label="상단 이동">
       <a href="../../index.html">메인</a>
       <span>|</span>
-      <a href="../index.html">14과</a>
+      <a href="../grammar4-gradual-change.html">점진 변화</a>
       <span>|</span>
-      <a href="../vocabulary.html">어휘</a>
+      <span>농사 게임</span>
     </nav>
 
     <div class="page-shell">
       <header id="heroPanel" class="hero-panel">
         <div class="hero-compact">
           <div>
-            <p class="eyebrow">Narrative farming stroll</p>
+            <p class="eyebrow">마을 산책 게임</p>
             <h1>소담한 마을</h1>
           </div>
           <div class="hero-actions">
-            <button id="heroToggle" class="mini-button">안내 펼치기</button>
+            <button id="heroToggle" class="mini-button" aria-controls="heroDetails" aria-expanded="false">안내 펼치기</button>
             <button id="resetButton" class="secondary-button">하루 다시 시작</button>
-            <button id="voiceToggle" class="secondary-button">오디오 재생 켜짐</button>
+            <button id="voiceToggle" class="secondary-button">소리 켜짐</button>
           </div>
         </div>
         <div id="heroDetails" class="hero-details hidden">
@@ -73,22 +74,22 @@
 
             <div class="hud-overlay">
               <div class="hud-topbar">
-                <button id="storyToggle" class="mini-button hud-toggle">
+                <button id="storyToggle" class="mini-button hud-toggle" aria-controls="storyPanel" aria-expanded="false">
                   <span class="hud-toggle-tag">현재 부탁</span>
                   <strong id="storyToggleLabel">첫 부탁</strong>
                 </button>
-                <button id="statsToggle" class="mini-button hud-toggle">
+                <button id="statsToggle" class="mini-button hud-toggle" aria-controls="statsPanel" aria-expanded="false">
                   <span class="hud-toggle-tag">현황</span>
                   <strong id="statsToggleLabel">온기 0 · 바구니 0</strong>
                 </button>
-                <button id="journalToggle" class="mini-button hud-toggle">
+                <button id="journalToggle" class="mini-button hud-toggle" aria-controls="journalDrawer" aria-expanded="false">
                   <span class="hud-toggle-tag">기록장</span>
                   <strong id="journalToggleLabel">표현 펼치기</strong>
                 </button>
               </div>
 
               <div id="storyPanel" class="hud-card hud-card-story hidden">
-                <p class="card-tag">Today</p>
+                <p class="card-tag">오늘</p>
                 <h2 id="storyTitle">첫 부탁</h2>
                 <p id="storyBody" class="hud-copy"></p>
                 <div class="story-progress-row">
@@ -101,7 +102,7 @@
 
               <div id="statsPanel" class="hud-card hud-card-stats hidden">
                 <div class="stat-block time-block">
-                  <p class="card-tag">Time Flow</p>
+                  <p class="card-tag">시간 흐름</p>
                   <strong id="timeOfDayValue" class="stat-value stat-value-time">아침</strong>
                   <p id="timeOfDayDetail" class="time-detail">06:00 · 1일차</p>
                   <div class="time-track">
@@ -109,18 +110,18 @@
                   </div>
                 </div>
                 <div class="stat-block">
-                  <p class="card-tag">Mini Map</p>
+                  <p class="card-tag">작은 지도</p>
                   <canvas id="miniMap" class="mini-map" width="180" height="180" aria-label="마을 미니맵"></canvas>
                 </div>
                 <div class="stat-block">
-                  <p class="card-tag">Village Warmth</p>
+                  <p class="card-tag">마을 온기</p>
                   <strong id="warmthValue" class="stat-value">0</strong>
                 </div>
                 <div class="stat-block">
-                  <p class="card-tag">Basket</p>
+                  <p class="card-tag">바구니</p>
                   <div id="basketList" class="basket-list"></div>
                 </div>
-                <p id="saveStatus" class="save-status">저장되지 않음</p>
+                <p id="saveStatus" class="save-status" role="status" aria-live="polite" aria-atomic="true">저장되지 않음</p>
               </div>
             </div>
 
@@ -129,9 +130,9 @@
               <h2>버스에서 내리면 시골 하루가 바로 시작됩니다</h2>
               <p>
                 마을 이곳저곳을 걸으며 오늘의 부탁을 따라가 보세요. 가까이 가면 활동 안내가 뜨고,
-                <code>E</code> 또는 화면의 <code>행동</code> 버튼으로 상호작용할 수 있습니다.
+                <code>E</code> 또는 화면의 <code>행동</code> 버튼으로 행동할 수 있습니다.
               </p>
-              <p id="saveSummary" class="save-summary hidden"></p>
+              <p id="saveSummary" class="save-summary hidden" role="status" aria-live="polite" aria-atomic="true"></p>
               <div class="start-actions">
                 <button id="startButton" class="primary-button">하루 시작</button>
                 <button id="continueButton" class="secondary-button hidden">이어서 걷기</button>
@@ -220,7 +221,7 @@
             <summary>조작 보기</summary>
             <div class="control-strip-items">
               <span><strong>이동</strong> WASD / 방향키</span>
-              <span><strong>상호작용</strong> E / Space</span>
+              <span><strong>행동</strong> E / Space</span>
               <span><strong>닫기</strong> Esc</span>
             </div>
           </details>
@@ -241,7 +242,7 @@
       <aside id="journalDrawer" class="journal-panel journal-drawer hidden">
         <div class="journal-drawer-head">
           <div>
-            <p class="section-tag">Village Journal</p>
+            <p class="section-tag">마을 기록</p>
             <h2>기록장</h2>
           </div>
           <button id="journalClose" class="mini-button">닫기</button>
@@ -249,7 +250,7 @@
         <div class="journal-drawer-scroll">
           <section class="journal-section">
             <div class="section-heading">
-              <p class="section-tag">Requests</p>
+              <p class="section-tag">부탁</p>
               <h2>마을 부탁</h2>
             </div>
             <ul id="storyList" class="progress-list"></ul>
@@ -257,7 +258,7 @@
 
           <section class="journal-section">
             <div class="section-heading">
-              <p class="section-tag">Core</p>
+              <p class="section-tag">핵심 명사</p>
               <h2>핵심 명사</h2>
             </div>
             <div id="nounsList" class="chip-grid"></div>
@@ -265,7 +266,7 @@
 
           <section class="journal-section">
             <div class="section-heading">
-              <p class="section-tag">Actions</p>
+              <p class="section-tag">관련 동사</p>
               <h2>관련 동사</h2>
             </div>
             <div id="verbsList" class="chip-grid"></div>
@@ -273,7 +274,7 @@
 
           <section class="journal-section">
             <div class="section-heading">
-              <p class="section-tag">Collocations</p>
+              <p class="section-tag">묶어 쓰는 표현</p>
               <h2>자주 묶어 쓰는 표현</h2>
             </div>
             <ul id="taskList" class="progress-list"></ul>
@@ -281,7 +282,7 @@
 
           <section class="journal-section">
             <div class="section-heading">
-              <p class="section-tag">Mood</p>
+              <p class="section-tag">생활 표현</p>
               <h2>전원 생활 표현</h2>
             </div>
             <ul id="moodList" class="progress-list"></ul>
@@ -289,7 +290,7 @@
 
           <section class="journal-section">
             <div class="section-heading">
-              <p class="section-tag">Listening</p>
+              <p class="section-tag">듣기 표현</p>
               <h2>대사에서 함께 보는 표현</h2>
             </div>
             <ul id="listeningList" class="progress-list"></ul>
@@ -299,5 +300,6 @@
     </div>
 
     <script src="./game.js"></script>
-  </body>
+  <script src="../../shared/learning-polish.js"></script>
+</body>
 </html>
